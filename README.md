@@ -1,5 +1,11 @@
 # 杏铃聊天（xingling\_chat）社区版
 
+[![License: MIT](https://img.shields.io/github/license/zhyuuka/xingling_chat_community?color=blue)](LICENSE)
+[![CI](https://github.com/zhyuuka/xingling_chat_community/actions/workflows/ci.yml/badge.svg)](https://github.com/zhyuuka/xingling_chat_community/actions/workflows/ci.yml)
+[![Last Commit](https://img.shields.io/github/last-commit/zhyuuka/xingling_chat_community)](https://github.com/zhyuuka/xingling_chat_community/commits/main)
+[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart)](https://dart.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)](https://flutter.dev)
+
 > 多 AI 接入 / 双轨长期记忆 / Agent 自动化的 Flutter 后端库
 
 [English](./README_EN.md) | 简体中文
