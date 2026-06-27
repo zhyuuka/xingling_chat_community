@@ -25,7 +25,7 @@ dependencies:
   dio: ^5.4.0
 
   # 环境变量加载：ai_service_factory 用于从 .env 读取默认 API Key
-  flutter_dotenv: ^5.1.0
+  flutter_dotenv: ^6.0.1
 
   # 本地 NoSQL 存储：5 个文件 import hive，10 个文件 import hive_flutter
   # 用于会话/消息/记忆/设置持久化
