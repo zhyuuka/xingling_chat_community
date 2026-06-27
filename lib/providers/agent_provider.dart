@@ -30,11 +30,11 @@ class AgentProvider extends ChangeNotifier {
     required this.guard,
     required this.logger,
   }) : _service = AgentService(
-          bridge: bridge,
-          tools: tools,
-          guard: guard,
-          logger: logger,
-        );
+         bridge: bridge,
+         tools: tools,
+         guard: guard,
+         logger: logger,
+       );
 
   final AccessibilityBridge bridge;
   final AgentToolRegistry tools;
@@ -159,8 +159,7 @@ class AgentProvider extends ChangeNotifier {
 
     // 重置状态
     _currentGoal = goal;
-    _currentTaskId =
-        'agent_${DateTime.now().millisecondsSinceEpoch}';
+    _currentTaskId = 'agent_${DateTime.now().millisecondsSinceEpoch}';
     _steps.clear();
     _pendingConfirm = null;
     _confirmReason = null;
@@ -179,7 +178,10 @@ class AgentProvider extends ChangeNotifier {
     // fallback 到 .env（兼容旧配置方式）
     apiKey ??= AiServiceFactory.getApiKeyFromEnv(aiServiceId);
 
-    final llm = AiServiceFactory.createService(aiServiceId, apiKey: apiKey ?? '');
+    final llm = AiServiceFactory.createService(
+      aiServiceId,
+      apiKey: apiKey ?? '',
+    );
     AiService? vlm;
     if (visionServiceId != null) {
       // 为什么传 model：视觉服务复用现有服务商，但需指定视觉模型名
@@ -216,21 +218,21 @@ class AgentProvider extends ChangeNotifier {
     // 订阅步骤流
     _taskSub = _service
         .executeTask(
-      goal: goal,
-      llm: llm,
-      vlm: vlm,
-      taskId: _currentTaskId,
-      onConfirm: _onConfirmRequired,
-    )
+          goal: goal,
+          llm: llm,
+          vlm: vlm,
+          taskId: _currentTaskId,
+          onConfirm: _onConfirmRequired,
+        )
         .listen(
-      _onStep,
-      onDone: _onTaskDone,
-      onError: (e) {
-        AppLogger.e('[AgentProvider] 任务流错误', e);
-        bridge.stopForegroundService();
-        _setError('任务执行错误: $e');
-      },
-    );
+          _onStep,
+          onDone: _onTaskDone,
+          onError: (e) {
+            AppLogger.e('[AgentProvider] 任务流错误', e);
+            bridge.stopForegroundService();
+            _setError('任务执行错误: $e');
+          },
+        );
   }
 
   /// 用户确认/拒绝高危操作
@@ -324,8 +326,7 @@ class AgentProvider extends ChangeNotifier {
   }
 
   /// 高危操作确认回调（由 AgentService 调用）
-  Future<bool> _onConfirmRequired(
-      AgentDecision decision, String reason) async {
+  Future<bool> _onConfirmRequired(AgentDecision decision, String reason) async {
     _state = AgentTaskState.awaitingConfirm;
     _pendingConfirm = decision;
     _confirmReason = reason;

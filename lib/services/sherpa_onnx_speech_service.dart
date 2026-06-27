@@ -124,10 +124,7 @@ class SherpaOnnxSpeechService extends ChangeNotifier {
         debug: false,
         modelType: 'zipformer2',
       ),
-      feat: const sherpa.FeatureConfig(
-        sampleRate: _sampleRate,
-        featureDim: 80,
-      ),
+      feat: const sherpa.FeatureConfig(sampleRate: _sampleRate, featureDim: 80),
       enableEndpoint: true,
       rule1MinTrailingSilence: 2.4,
       rule2MinTrailingSilence: 1.0,
@@ -229,7 +226,11 @@ class SherpaOnnxSpeechService extends ChangeNotifier {
 
   /// 处理音频数据：读取 PCM → 送入识别器 → 获取结果
   Future<void> _processAudio() async {
-    if (!_isRecording || _recognizer == null || _stream == null || _pcmFilePath == null) return;
+    if (!_isRecording ||
+        _recognizer == null ||
+        _stream == null ||
+        _pcmFilePath == null)
+      return;
 
     try {
       final file = File(_pcmFilePath!);
@@ -326,7 +327,9 @@ class SherpaOnnxSpeechService extends ChangeNotifier {
       }
       _lastProcessedPosition = 0;
 
-      _state = _recognizedText.isNotEmpty ? SherpaState.done : SherpaState.ready;
+      _state = _recognizedText.isNotEmpty
+          ? SherpaState.done
+          : SherpaState.ready;
     } catch (e) {
       _log('停止录音异常: $e');
       _state = SherpaState.error;
@@ -377,7 +380,9 @@ class SherpaOnnxSpeechService extends ChangeNotifier {
   /// 清除错误状态
   void clearError() {
     if (_state == SherpaState.error) {
-      _state = _recognizer != null ? SherpaState.ready : SherpaState.notInitialized;
+      _state = _recognizer != null
+          ? SherpaState.ready
+          : SherpaState.notInitialized;
       _errorMessage = '';
       notifyListeners();
     }

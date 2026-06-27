@@ -161,9 +161,7 @@ class AgentOperationLogger {
     try {
       final content = indexFile.readAsStringSync();
       final list = jsonDecode(content) as List;
-      return list
-          .map((e) => Map<String, dynamic>.from(e as Map))
-          .toList();
+      return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
     } catch (e) {
       AppLogger.e('[AgentLogger] 读取索引失败', e);
       return const [];
@@ -284,9 +282,7 @@ class AgentOperationLogger {
       // 添加新条目到头部
       entries.insert(0, {
         'id': task.id,
-        'goal': task.goal.isNotEmpty
-            ? task.goal
-            : (existingGoal ?? ''),
+        'goal': task.goal.isNotEmpty ? task.goal : (existingGoal ?? ''),
         'state': task.state.name,
         'createdAt': started
             ? task.createdAt.toIso8601String()
@@ -320,7 +316,7 @@ class AgentOperationLogger {
   AgentStep _parseStepFromLog(Map<String, dynamic> map) {
     final actionType =
         AgentActionType.fromWire(map['action'] as String?) ??
-            AgentActionType.failed;
+        AgentActionType.failed;
     return AgentStep(
       index: (map['step'] as num?)?.toInt() ?? 0,
       state: AgentStepState.stepDone,
@@ -332,7 +328,8 @@ class AgentOperationLogger {
       ),
       success: (map['success'] as bool?) ?? false,
       error: map['error'] as String?,
-      timestamp: DateTime.tryParse(map['timestamp'] as String? ?? '') ??
+      timestamp:
+          DateTime.tryParse(map['timestamp'] as String? ?? '') ??
           DateTime.now(),
     );
   }

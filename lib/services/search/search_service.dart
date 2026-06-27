@@ -63,11 +63,14 @@ class SearchService {
   static const int defaultMaxResults = 5;
 
   SearchService({Dio? dio})
-      : _dio = dio ??
-          Dio(BaseOptions(
-            connectTimeout: const Duration(seconds: 8),
-            receiveTimeout: const Duration(seconds: 10),
-          ));
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              connectTimeout: const Duration(seconds: 8),
+              receiveTimeout: const Duration(seconds: 10),
+            ),
+          );
 
   /// 执行联网搜索，返回格式化的上下文文本
   ///

@@ -88,8 +88,7 @@ class PersonaRecoveryService {
     required List<MemoryFragment> currentPersonaMemories,
   }) async {
     final snapshotService = PersonaSnapshotService.instance;
-    final latestSnapshot =
-        snapshotService.getLatestSnapshot(conversationId);
+    final latestSnapshot = snapshotService.getLatestSnapshot(conversationId);
 
     // 没有快照，无法判断是否丢失
     if (latestSnapshot == null) {
@@ -103,9 +102,7 @@ class PersonaRecoveryService {
 
     // 检查1: systemPrompt丢失
     if (currentPrompt.isEmpty && latestSnapshot.systemPrompt.isNotEmpty) {
-      AppLogger.w(
-        '[PersonaRecovery] 检测到systemPrompt丢失: $conversationId',
-      );
+      AppLogger.w('[PersonaRecovery] 检测到systemPrompt丢失: $conversationId');
       return RecoveryCheckResult(
         conversationId: conversationId,
         needsRecovery: true,
@@ -119,8 +116,7 @@ class PersonaRecoveryService {
     // 检查2: systemPrompt严重退化（长度骤减超过70%）
     if (currentPrompt.isNotEmpty &&
         latestSnapshot.systemPrompt.isNotEmpty &&
-        currentPrompt.length <
-            latestSnapshot.systemPrompt.length * 0.3) {
+        currentPrompt.length < latestSnapshot.systemPrompt.length * 0.3) {
       AppLogger.w(
         '[PersonaRecovery] 检测到systemPrompt严重退化: $conversationId '
         '(${latestSnapshot.systemPrompt.length} -> ${currentPrompt.length} 字符)',
@@ -136,12 +132,11 @@ class PersonaRecoveryService {
     }
 
     // 检查3: 人格相关记忆大量丢失
-    final currentIds =
-        currentPersonaMemories.map((m) => m.id).toSet();
-    final snapshotIds =
-        latestSnapshot.personaMemories.map((m) => m.id).toSet();
-    final lostCount =
-        snapshotIds.where((id) => !currentIds.contains(id)).length;
+    final currentIds = currentPersonaMemories.map((m) => m.id).toSet();
+    final snapshotIds = latestSnapshot.personaMemories.map((m) => m.id).toSet();
+    final lostCount = snapshotIds
+        .where((id) => !currentIds.contains(id))
+        .length;
 
     if (lostCount > 0 &&
         lostCount >= latestSnapshot.personaMemories.length * 0.5) {
@@ -177,19 +172,21 @@ class PersonaRecoveryService {
       final convId = state['conversationId'] as String? ?? '';
       if (convId.isEmpty) continue;
       final prompt = state['systemPrompt'] as String? ?? '';
-      final memories = (state['personaMemories'] as List<dynamic>?)
+      final memories =
+          (state['personaMemories'] as List<dynamic>?)
               ?.cast<MemoryFragment>() ??
           [];
 
-      results.add(await checkPersonaIntegrity(
-        conversationId: convId,
-        currentPrompt: prompt,
-        currentPersonaMemories: memories,
-      ));
+      results.add(
+        await checkPersonaIntegrity(
+          conversationId: convId,
+          currentPrompt: prompt,
+          currentPersonaMemories: memories,
+        ),
+      );
     }
 
-    final needsRecovery =
-        results.where((r) => r.needsRecovery).length;
+    final needsRecovery = results.where((r) => r.needsRecovery).length;
     if (needsRecovery > 0) {
       AppLogger.w(
         '[PersonaRecovery] 批量检测完成: $needsRecovery/${results.length} 个会话需要恢复',
@@ -240,7 +237,9 @@ class PersonaRecoveryService {
     int restoredMemoryCount = 0;
 
     // 恢复人格记忆到MemU
-    if (restoreMemories && snapshot.personaMemories.isNotEmpty && memuService != null) {
+    if (restoreMemories &&
+        snapshot.personaMemories.isNotEmpty &&
+        memuService != null) {
       for (final memory in snapshot.personaMemories) {
         try {
           // 检查是否已存在相同内容的记忆
@@ -288,7 +287,8 @@ class PersonaRecoveryService {
       conversationId: conversationId,
       restoredPrompt: restorePrompt ? snapshot.systemPrompt : null,
       restoredMemoryCount: restoredMemoryCount,
-      message: '成功从快照 ${snapId.length > 20 ? snapId.substring(0, 20) : snapId}... 恢复',
+      message:
+          '成功从快照 ${snapId.length > 20 ? snapId.substring(0, 20) : snapId}... 恢复',
     );
   }
 
@@ -344,25 +344,29 @@ class PersonaRecoveryService {
         if (snapshot != null &&
             snapshot.systemPrompt.isNotEmpty &&
             currentPrompt.isEmpty) {
-          results.add(RecoveryCheckResult(
-            conversationId: convId,
-            needsRecovery: true,
-            issueType: RecoveryIssueType.promptLost,
-            description: 'Hive损坏检测: systemPrompt丢失',
-            bestSnapshot: snapshot,
-          ));
+          results.add(
+            RecoveryCheckResult(
+              conversationId: convId,
+              needsRecovery: true,
+              issueType: RecoveryIssueType.promptLost,
+              description: 'Hive损坏检测: systemPrompt丢失',
+              bestSnapshot: snapshot,
+            ),
+          );
         }
       } catch (e) {
         AppLogger.e('[PersonaRecovery] 损坏检测异常: $convId, $e');
         final snapshot = snapshotService.getLatestSnapshot(convId);
         if (snapshot != null && snapshot.hasPersona) {
-          results.add(RecoveryCheckResult(
-            conversationId: convId,
-            needsRecovery: true,
-            issueType: RecoveryIssueType.memoriesCorrupted,
-            description: '读取异常: $e',
-            bestSnapshot: snapshot,
-          ));
+          results.add(
+            RecoveryCheckResult(
+              conversationId: convId,
+              needsRecovery: true,
+              issueType: RecoveryIssueType.memoriesCorrupted,
+              description: '读取异常: $e',
+              bestSnapshot: snapshot,
+            ),
+          );
         }
       }
     }
@@ -380,10 +384,10 @@ class PersonaRecoveryService {
 
     // 获取当前MemU中该会话的所有记忆
     final convMemories = memuService != null
-        ? memuService.getAllMemories()
-            .where((m) =>
-                m.conversationId == conversationId && m.isActive)
-            .toList()
+        ? memuService
+              .getAllMemories()
+              .where((m) => m.conversationId == conversationId && m.isActive)
+              .toList()
         : <MemoryFragment>[];
 
     await snapshotService.createSnapshot(

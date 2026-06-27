@@ -14,7 +14,8 @@ class DeviceInfo {
       final brand = _brand.toLowerCase();
       final model = _model.toLowerCase();
 
-      _isHuaweiDevice = brand.contains('huawei') ||
+      _isHuaweiDevice =
+          brand.contains('huawei') ||
           brand.contains('honor') ||
           model.contains('hua-') ||
           model.contains('honor') ||

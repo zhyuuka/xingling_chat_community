@@ -19,8 +19,9 @@ class UrlValidationResult {
   });
 
   @override
-  String toString() =>
-      valid ? 'UrlValidationResult(valid, "$normalized")' : 'UrlValidationResult(invalid: $error)';
+  String toString() => valid
+      ? 'UrlValidationResult(valid, "$normalized")'
+      : 'UrlValidationResult(invalid: $error)';
 }
 
 /// 用户输入 URL 的格式校验工具。
@@ -93,9 +94,7 @@ class UrlValidator {
       // 错误文案针对 SearXNG 语境调整
       return UrlValidationResult(
         valid: false,
-        error: result.error == '请输入请求地址'
-            ? '请输入 SearXNG 实例地址'
-            : result.error,
+        error: result.error == '请输入请求地址' ? '请输入 SearXNG 实例地址' : result.error,
         normalized: result.normalized,
       );
     }

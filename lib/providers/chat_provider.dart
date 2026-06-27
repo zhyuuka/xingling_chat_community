@@ -72,22 +72,22 @@ class ChatProvider extends ChangeNotifier {
     required MemUService memuService,
     required MemLocalService memLocalService,
     required AiService initialAiService,
-  })  : _storageService = storageService,
-        _settingsService = settingsService,
-        _conversationProvider = ConversationProvider(
-          storageService: storageService,
-          settingsService: settingsService,
-        ),
-        _memoryProvider = MemoryProvider(
-          memuService: memuService,
-          memLocalService: memLocalService,
-        ),
-        _searchProvider = SearchProvider(
-          settingsService: settingsService,
-          searchService: searchService,
-        ),
-        _backupProvider = BackupProvider(storageService: storageService),
-        _currentAiService = initialAiService {
+  }) : _storageService = storageService,
+       _settingsService = settingsService,
+       _conversationProvider = ConversationProvider(
+         storageService: storageService,
+         settingsService: settingsService,
+       ),
+       _memoryProvider = MemoryProvider(
+         memuService: memuService,
+         memLocalService: memLocalService,
+       ),
+       _searchProvider = SearchProvider(
+         settingsService: settingsService,
+         searchService: searchService,
+       ),
+       _backupProvider = BackupProvider(storageService: storageService),
+       _currentAiService = initialAiService {
     _tokenService = ChatTokenService(settingsService);
 
     // 批次 3 T5: 会话加载器先初始化（_aiSwitcher 依赖它）
@@ -336,10 +336,7 @@ class ChatProvider extends ChangeNotifier {
   // P2 #14: 发送流程（sendMessage + 10 个私有方法 + stopGeneration/retryLastMessage/clearError）
   // 已移至 ChatSendOrchestrator。ChatProvider 作为 Facade 转发调用。
 
-  Future<void> sendMessage(
-    String content, {
-    List<Attachment>? attachments,
-  }) =>
+  Future<void> sendMessage(String content, {List<Attachment>? attachments}) =>
       _sendOrchestrator.sendMessage(content, attachments: attachments);
 
   void stopGeneration() => _sendOrchestrator.stopGeneration();
@@ -360,7 +357,8 @@ class ChatProvider extends ChangeNotifier {
     );
   }
 
-  int estimateInputTokens(String text) => _tokenService.estimateInputTokens(text);
+  int estimateInputTokens(String text) =>
+      _tokenService.estimateInputTokens(text);
 
   int get maxContextTokens => _tokenService.maxContextTokens;
 

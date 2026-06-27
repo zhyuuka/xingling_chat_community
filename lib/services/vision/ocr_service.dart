@@ -59,9 +59,7 @@ class LocalOcrService implements OcrService {
       return;
     }
     try {
-      _textRecognizer = TextRecognizer(
-        script: TextRecognitionScript.chinese,
-      );
+      _textRecognizer = TextRecognizer(script: TextRecognitionScript.chinese);
       _available = true;
       debugPrint('[LocalOcr] 初始化成功 (google_mlkit_text_recognition)');
     } catch (e) {
@@ -83,7 +81,9 @@ class LocalOcrService implements OcrService {
       return OcrResult(
         text: '',
         success: false,
-        error: _isMobilePlatform ? '本地OCR初始化失败' : '当前平台不支持本地OCR（仅支持Android/iOS）',
+        error: _isMobilePlatform
+            ? '本地OCR初始化失败'
+            : '当前平台不支持本地OCR（仅支持Android/iOS）',
         engine: OcrEngine.local,
       );
     }
@@ -171,9 +171,7 @@ class BaiduOcrService implements OcrService {
         'https://aip.baidubce.com/rest/2.0/ocr/v1/general_basic',
         queryParameters: {'access_token': accessToken},
         data: 'image=${Uri.encodeComponent(base64Image)}',
-        options: Options(
-          contentType: Headers.formUrlEncodedContentType,
-        ),
+        options: Options(contentType: Headers.formUrlEncodedContentType),
       );
 
       final wordsResult = response.data['words_result'] as List?;
@@ -239,15 +237,15 @@ class TencentOcrService implements OcrService {
       final dio = Dio();
       final response = await dio.post(
         'https://ocr.tencentcloudapi.com/',
-        data: {
-          'ImageBase64': base64Image,
-        },
-        options: Options(headers: {
-          'Authorization': 'TC3-HMAC-SHA256 Credential=$secretId',
-          'Content-Type': 'application/json',
-          'X-TC-Action': 'GeneralBasicOCR',
-          'X-TC-Version': '2018-11-19',
-        }),
+        data: {'ImageBase64': base64Image},
+        options: Options(
+          headers: {
+            'Authorization': 'TC3-HMAC-SHA256 Credential=$secretId',
+            'Content-Type': 'application/json',
+            'X-TC-Action': 'GeneralBasicOCR',
+            'X-TC-Version': '2018-11-19',
+          },
+        ),
       );
 
       final textDetections =
@@ -314,10 +312,12 @@ class AliyunOcrService implements OcrService {
       final response = await dio.post(
         'https://ocrapi-advanced.taobao.com/ocrservice/advanced',
         data: {'img': base64Image},
-        options: Options(headers: {
-          'Authorization': 'APPCODE $appCode',
-          'Content-Type': 'application/json',
-        }),
+        options: Options(
+          headers: {
+            'Authorization': 'APPCODE $appCode',
+            'Content-Type': 'application/json',
+          },
+        ),
       );
 
       final prismWordsInfo = response.data['prism_wordsInfo'] as List?;
@@ -451,10 +451,7 @@ class OcrServiceManager {
     }
 
     if (_localEnabled && _localService != null && _localService!.isAvailable) {
-      return await _localService!.recognizeText(
-        imageBytes,
-        mimeType: mimeType,
-      );
+      return await _localService!.recognizeText(imageBytes, mimeType: mimeType);
     }
 
     return const OcrResult(

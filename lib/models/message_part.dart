@@ -29,17 +29,15 @@ class TextPart extends MessagePart {
   TextPart({required this.id, required this.text});
 
   factory TextPart.fromJson(Map<String, dynamic> json) => TextPart(
-        id: json['id'] as String? ?? '',
-        text: json['text'] as String? ?? '',
-      );
+    id: json['id'] as String? ?? '',
+    text: json['text'] as String? ?? '',
+  );
 
   @override
   Map<String, dynamic> toJson() => {'id': id, 'type': type, 'text': text};
 
-  TextPart copyWith({String? id, String? text}) => TextPart(
-        id: id ?? this.id,
-        text: text ?? this.text,
-      );
+  TextPart copyWith({String? id, String? text}) =>
+      TextPart(id: id ?? this.id, text: text ?? this.text);
 
   @override
   bool operator ==(Object other) =>
@@ -66,18 +64,18 @@ class ReasoningPart extends MessagePart {
   });
 
   factory ReasoningPart.fromJson(Map<String, dynamic> json) => ReasoningPart(
-        id: json['id'] as String? ?? '',
-        reasoning: json['reasoning'] as String? ?? '',
-        isCollapsed: json['is_collapsed'] as bool? ?? true,
-      );
+    id: json['id'] as String? ?? '',
+    reasoning: json['reasoning'] as String? ?? '',
+    isCollapsed: json['is_collapsed'] as bool? ?? true,
+  );
 
   @override
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'type': type,
-        'reasoning': reasoning,
-        'is_collapsed': isCollapsed,
-      };
+    'id': id,
+    'type': type,
+    'reasoning': reasoning,
+    'is_collapsed': isCollapsed,
+  };
 
   ReasoningPart copyWith({String? id, String? reasoning, bool? isCollapsed}) =>
       ReasoningPart(
@@ -123,24 +121,24 @@ class ToolCallPart extends MessagePart {
   });
 
   factory ToolCallPart.fromJson(Map<String, dynamic> json) => ToolCallPart(
-        id: json['id'] as String? ?? '',
-        toolName: json['tool_name'] as String? ?? '',
-        displayText: json['display_text'] as String? ?? '',
-        status: json['status'] as String? ?? 'running',
-        result: json['result'], // 保留原始类型
-        error: json['error'] as String?,
-      );
+    id: json['id'] as String? ?? '',
+    toolName: json['tool_name'] as String? ?? '',
+    displayText: json['display_text'] as String? ?? '',
+    status: json['status'] as String? ?? 'running',
+    result: json['result'], // 保留原始类型
+    error: json['error'] as String?,
+  );
 
   @override
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'type': type,
-        'tool_name': toolName,
-        'display_text': displayText,
-        'status': status,
-        if (result != null) 'result': result,
-        if (error != null) 'error': error,
-      };
+    'id': id,
+    'type': type,
+    'tool_name': toolName,
+    'display_text': displayText,
+    'status': status,
+    if (result != null) 'result': result,
+    if (error != null) 'error': error,
+  };
 
   ToolCallPart copyWith({
     String? id,
@@ -149,15 +147,14 @@ class ToolCallPart extends MessagePart {
     String? status,
     Object? result,
     String? error,
-  }) =>
-      ToolCallPart(
-        id: id ?? this.id,
-        toolName: toolName ?? this.toolName,
-        displayText: displayText ?? this.displayText,
-        status: status ?? this.status,
-        result: result ?? this.result,
-        error: error ?? this.error,
-      );
+  }) => ToolCallPart(
+    id: id ?? this.id,
+    toolName: toolName ?? this.toolName,
+    displayText: displayText ?? this.displayText,
+    status: status ?? this.status,
+    result: result ?? this.result,
+    error: error ?? this.error,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -189,40 +186,35 @@ class SourcePart extends MessagePart {
   final String query;
   final List<SearchSourceItem> sources;
 
-  SourcePart({
-    required this.id,
-    required this.query,
-    required this.sources,
-  });
+  SourcePart({required this.id, required this.query, required this.sources});
 
   factory SourcePart.fromJson(Map<String, dynamic> json) => SourcePart(
-        id: json['id'] as String? ?? '',
-        query: json['query'] as String? ?? '',
-        sources: (json['sources'] as List?)
-                ?.map((s) =>
-                    SearchSourceItem.fromJson(s as Map<String, dynamic>))
-                .toList() ??
-            [],
-      );
+    id: json['id'] as String? ?? '',
+    query: json['query'] as String? ?? '',
+    sources:
+        (json['sources'] as List?)
+            ?.map((s) => SearchSourceItem.fromJson(s as Map<String, dynamic>))
+            .toList() ??
+        [],
+  );
 
   @override
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'type': type,
-        'query': query,
-        'sources': sources.map((s) => s.toJson()).toList(),
-      };
+    'id': id,
+    'type': type,
+    'query': query,
+    'sources': sources.map((s) => s.toJson()).toList(),
+  };
 
   SourcePart copyWith({
     String? id,
     String? query,
     List<SearchSourceItem>? sources,
-  }) =>
-      SourcePart(
-        id: id ?? this.id,
-        query: query ?? this.query,
-        sources: sources ?? this.sources,
-      );
+  }) => SourcePart(
+    id: id ?? this.id,
+    query: query ?? this.query,
+    sources: sources ?? this.sources,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -262,12 +254,12 @@ class SearchSourceItem {
       );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'url': url,
-        if (snippet != null) 'snippet': snippet,
-        if (favicon != null) 'favicon': favicon,
-      };
+    'id': id,
+    'title': title,
+    'url': url,
+    if (snippet != null) 'snippet': snippet,
+    if (favicon != null) 'favicon': favicon,
+  };
 
   SearchSourceItem copyWith({
     String? id,
@@ -275,14 +267,13 @@ class SearchSourceItem {
     String? url,
     String? snippet,
     String? favicon,
-  }) =>
-      SearchSourceItem(
-        id: id ?? this.id,
-        title: title ?? this.title,
-        url: url ?? this.url,
-        snippet: snippet ?? this.snippet,
-        favicon: favicon ?? this.favicon,
-      );
+  }) => SearchSourceItem(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    url: url ?? this.url,
+    snippet: snippet ?? this.snippet,
+    favicon: favicon ?? this.favicon,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -331,43 +322,43 @@ class FilePart extends MessagePart {
 
   /// 从现有 Attachment 转换（用于兼容旧消息）
   factory FilePart.fromAttachment(String partId, Attachment att) => FilePart(
-        id: partId,
-        fileId: att.path ?? att.name ?? partId,
-        name: att.name ?? '未知文件',
-        mimeType: att.mimeType ?? _inferMimeType(att.type),
-        localPath: att.path,
-      );
+    id: partId,
+    fileId: att.path ?? att.name ?? partId,
+    name: att.name ?? '未知文件',
+    mimeType: att.mimeType ?? _inferMimeType(att.type),
+    localPath: att.path,
+  );
 
   static String _inferMimeType(String type) => switch (type) {
-        'image' => 'image/*',
-        'pdf' => 'application/pdf',
-        'text' => 'text/plain',
-        _ => 'application/octet-stream',
-      };
+    'image' => 'image/*',
+    'pdf' => 'application/pdf',
+    'text' => 'text/plain',
+    _ => 'application/octet-stream',
+  };
 
   factory FilePart.fromJson(Map<String, dynamic> json) => FilePart(
-        id: json['id'] as String? ?? '',
-        fileId: json['file_id'] as String? ?? '',
-        name: json['name'] as String? ?? '',
-        mimeType: json['mime_type'] as String? ?? 'application/octet-stream',
-        localPath: json['local_path'] as String?,
-        url: json['url'] as String?,
-        size: json['size'] as int?,
-        thumbnailBase64: json['thumbnail_base64'] as String?,
-      );
+    id: json['id'] as String? ?? '',
+    fileId: json['file_id'] as String? ?? '',
+    name: json['name'] as String? ?? '',
+    mimeType: json['mime_type'] as String? ?? 'application/octet-stream',
+    localPath: json['local_path'] as String?,
+    url: json['url'] as String?,
+    size: json['size'] as int?,
+    thumbnailBase64: json['thumbnail_base64'] as String?,
+  );
 
   @override
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'type': type,
-        'file_id': fileId,
-        'name': name,
-        'mime_type': mimeType,
-        if (localPath != null) 'local_path': localPath,
-        if (url != null) 'url': url,
-        if (size != null) 'size': size,
-        if (thumbnailBase64 != null) 'thumbnail_base64': thumbnailBase64,
-      };
+    'id': id,
+    'type': type,
+    'file_id': fileId,
+    'name': name,
+    'mime_type': mimeType,
+    if (localPath != null) 'local_path': localPath,
+    if (url != null) 'url': url,
+    if (size != null) 'size': size,
+    if (thumbnailBase64 != null) 'thumbnail_base64': thumbnailBase64,
+  };
 
   FilePart copyWith({
     String? id,
@@ -378,17 +369,16 @@ class FilePart extends MessagePart {
     String? url,
     int? size,
     String? thumbnailBase64,
-  }) =>
-      FilePart(
-        id: id ?? this.id,
-        fileId: fileId ?? this.fileId,
-        name: name ?? this.name,
-        mimeType: mimeType ?? this.mimeType,
-        localPath: localPath ?? this.localPath,
-        url: url ?? this.url,
-        size: size ?? this.size,
-        thumbnailBase64: thumbnailBase64 ?? this.thumbnailBase64,
-      );
+  }) => FilePart(
+    id: id ?? this.id,
+    fileId: fileId ?? this.fileId,
+    name: name ?? this.name,
+    mimeType: mimeType ?? this.mimeType,
+    localPath: localPath ?? this.localPath,
+    url: url ?? this.url,
+    size: size ?? this.size,
+    thumbnailBase64: thumbnailBase64 ?? this.thumbnailBase64,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -405,15 +395,15 @@ class FilePart extends MessagePart {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        fileId,
-        name,
-        mimeType,
-        localPath,
-        url,
-        size,
-        thumbnailBase64,
-      );
+    id,
+    fileId,
+    name,
+    mimeType,
+    localPath,
+    url,
+    size,
+    thumbnailBase64,
+  );
 }
 
 /// 建议追问
@@ -436,10 +426,10 @@ class SuggestedQuestionPart extends MessagePart {
 
   @override
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'type': type,
-        'questions': questions,
-      };
+    'id': id,
+    'type': type,
+    'questions': questions,
+  };
 
   SuggestedQuestionPart copyWith({String? id, List<String>? questions}) =>
       SuggestedQuestionPart(
@@ -480,24 +470,24 @@ class ArtifactPart extends MessagePart {
   });
 
   factory ArtifactPart.fromJson(Map<String, dynamic> json) => ArtifactPart(
-        id: json['id'] as String? ?? '',
-        artifactId: json['artifact_id'] as String? ?? '',
-        title: json['title'] as String? ?? '',
-        content: json['content'] as String? ?? '',
-        contentType: json['content_type'] as String? ?? 'markdown',
-        language: json['language'] as String?,
-      );
+    id: json['id'] as String? ?? '',
+    artifactId: json['artifact_id'] as String? ?? '',
+    title: json['title'] as String? ?? '',
+    content: json['content'] as String? ?? '',
+    contentType: json['content_type'] as String? ?? 'markdown',
+    language: json['language'] as String?,
+  );
 
   @override
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'type': type,
-        'artifact_id': artifactId,
-        'title': title,
-        'content': content,
-        'content_type': contentType,
-        if (language != null) 'language': language,
-      };
+    'id': id,
+    'type': type,
+    'artifact_id': artifactId,
+    'title': title,
+    'content': content,
+    'content_type': contentType,
+    if (language != null) 'language': language,
+  };
 
   ArtifactPart copyWith({
     String? id,
@@ -506,15 +496,14 @@ class ArtifactPart extends MessagePart {
     String? content,
     String? contentType,
     String? language,
-  }) =>
-      ArtifactPart(
-        id: id ?? this.id,
-        artifactId: artifactId ?? this.artifactId,
-        title: title ?? this.title,
-        content: content ?? this.content,
-        contentType: contentType ?? this.contentType,
-        language: language ?? this.language,
-      );
+  }) => ArtifactPart(
+    id: id ?? this.id,
+    artifactId: artifactId ?? this.artifactId,
+    title: title ?? this.title,
+    content: content ?? this.content,
+    contentType: contentType ?? this.contentType,
+    language: language ?? this.language,
+  );
 
   @override
   bool operator ==(Object other) =>

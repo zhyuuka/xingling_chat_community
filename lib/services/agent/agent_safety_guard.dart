@@ -47,23 +47,23 @@ class SafetyResult {
   });
 
   const SafetyResult.allow(AgentRiskLevel level)
-      : allowed = true,
-        requiresConfirm = false,
-        requiresDoubleConfirm = false,
-        reason = null,
-        riskLevel = level;
+    : allowed = true,
+      requiresConfirm = false,
+      requiresDoubleConfirm = false,
+      reason = null,
+      riskLevel = level;
 
   const SafetyResult.confirm(AgentRiskLevel level, this.reason)
-      : allowed = true,
-        requiresConfirm = true,
-        requiresDoubleConfirm = level == AgentRiskLevel.critical,
-        riskLevel = level;
+    : allowed = true,
+      requiresConfirm = true,
+      requiresDoubleConfirm = level == AgentRiskLevel.critical,
+      riskLevel = level;
 
   const SafetyResult.reject(this.reason)
-      : allowed = false,
-        requiresConfirm = false,
-        requiresDoubleConfirm = false,
-        riskLevel = AgentRiskLevel.critical;
+    : allowed = false,
+      requiresConfirm = false,
+      requiresDoubleConfirm = false,
+      riskLevel = AgentRiskLevel.critical;
 }
 
 /// Agent 安全守卫
@@ -198,8 +198,10 @@ class AgentSafetyGuard {
   /// 用于设置页展示的黑名单（系统默认 + 用户自定义，不含银行黑名单）
   /// 为什么不含银行黑名单：银行黑名单由 bankProtectionEnabled 开关统一控制，
   /// 不应逐个管理，否则用户点删除按钮却删不掉（因包名不在 _userBlacklist 中）
-  Set<String> get displayableBlacklist =>
-      {..._blockedPackages, ..._userBlacklist};
+  Set<String> get displayableBlacklist => {
+    ..._blockedPackages,
+    ..._userBlacklist,
+  };
 
   /// 用户自定义白名单（只读视图）
   /// 为什么公开：设置页需要展示和管理用户白名单
@@ -211,8 +213,7 @@ class AgentSafetyGuard {
 
   /// 检查包名是否在系统默认黑名单中（不可移除）
   /// 为什么公开：设置页需要区分"系统默认"和"用户添加"的条目
-  bool isDefaultBlocked(String package) =>
-      _blockedPackages.contains(package);
+  bool isDefaultBlocked(String package) => _blockedPackages.contains(package);
 
   // ── 检查 API ──
 
@@ -357,8 +358,7 @@ class AgentSafetyGuard {
   /// 为什么这样做：密码、验证码不应明文写入日志
   bool shouldRedactInputText(String text) {
     if (text.isEmpty) return false;
-    return _criticalPatterns[1].hasMatch(text) ||
-        text.length <= 6; // 短文本可能是验证码
+    return _criticalPatterns[1].hasMatch(text) || text.length <= 6; // 短文本可能是验证码
   }
 
   /// 脱敏输入文本（用于日志）
@@ -390,9 +390,7 @@ class AgentSafetyGuard {
     // 遍历无障碍树查找敏感节点
     final sensitiveCount = _countSensitiveNodes(tree.roots);
     if (sensitiveCount > 0) {
-      return RedactResult.reject(
-        '检测到 $sensitiveCount 个敏感区域（密码/验证码），拒绝上传截图',
-      );
+      return RedactResult.reject('检测到 $sensitiveCount 个敏感区域（密码/验证码），拒绝上传截图');
     }
 
     // 屏幕尺寸校验（对应方案 5.3 坐标映射一致性）

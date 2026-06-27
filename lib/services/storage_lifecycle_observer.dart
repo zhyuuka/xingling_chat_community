@@ -10,7 +10,7 @@ class StorageLifecycleObserver extends WidgetsBindingObserver {
   static const Duration _minFlushInterval = Duration(seconds: 2);
 
   StorageLifecycleObserver({required StorageService storageService})
-      : _storageService = storageService {
+    : _storageService = storageService {
     WidgetsBinding.instance.addObserver(this);
     AppLogger.i('[LifecycleObserver] 已注册');
   }
@@ -58,7 +58,9 @@ class StorageLifecycleObserver extends WidgetsBindingObserver {
     final now = DateTime.now();
     if (_lastFlushTime != null &&
         now.difference(_lastFlushTime!) < _minFlushInterval) {
-      AppLogger.d('[LifecycleObserver] 距上次 flush 不足 ${_minFlushInterval.inSeconds}s，跳过');
+      AppLogger.d(
+        '[LifecycleObserver] 距上次 flush 不足 ${_minFlushInterval.inSeconds}s，跳过',
+      );
       return;
     }
 

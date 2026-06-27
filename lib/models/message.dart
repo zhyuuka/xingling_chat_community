@@ -10,9 +10,9 @@ class SearchSource {
   Map<String, dynamic> toJson() => {'title': title, 'url': url};
 
   factory SearchSource.fromJson(Map<String, dynamic> json) => SearchSource(
-        title: json['title'] as String? ?? '',
-        url: json['url'] as String? ?? '',
-      );
+    title: json['title'] as String? ?? '',
+    url: json['url'] as String? ?? '',
+  );
 }
 
 class Message {
@@ -118,7 +118,8 @@ class Message {
     List<SearchSource> searchSources = const [];
     if (json['search_sources'] != null) {
       // 空安全：用 as List? 兜底，类型不符时保持空列表
-      searchSources = (json['search_sources'] as List?)
+      searchSources =
+          (json['search_sources'] as List?)
               ?.map((s) => SearchSource.fromJson(s as Map<String, dynamic>))
               .toList() ??
           const [];
@@ -173,25 +174,22 @@ class Message {
 
     // 1. 思考过程 → ReasoningPart
     if (reasoningContent != null && reasoningContent.isNotEmpty) {
-      parts.add(ReasoningPart(
-        id: 'reasoning',
-        reasoning: reasoningContent,
-      ));
+      parts.add(ReasoningPart(id: 'reasoning', reasoning: reasoningContent));
     }
 
     // 2. 搜索来源 → SourcePart
     if (searchSources.isNotEmpty) {
-      parts.add(SourcePart(
-        id: 'source',
-        query: searchQuery,
-        sources: searchSources
-            .map((s) => SearchSourceItem(
-                  id: s.url,
-                  title: s.title,
-                  url: s.url,
-                ))
-            .toList(),
-      ));
+      parts.add(
+        SourcePart(
+          id: 'source',
+          query: searchQuery,
+          sources: searchSources
+              .map(
+                (s) => SearchSourceItem(id: s.url, title: s.title, url: s.url),
+              )
+              .toList(),
+        ),
+      );
     }
 
     // 3. 附件 → FilePart

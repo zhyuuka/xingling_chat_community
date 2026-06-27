@@ -12,20 +12,23 @@ class AgentSettingsRepository {
   // ── 依赖（通过构造函数注入）──
   final Future<bool> Function(
     Future<dynamic> Function(Box<dynamic> box) operation,
-  ) _safeWrite;
+  )
+  _safeWrite;
   final T Function<T>(T Function(Box<dynamic> box) operation, T defaultValue)
-      _safeRead;
+  _safeRead;
 
   AgentSettingsRepository({
     required Future<bool> Function(
       Future<dynamic> Function(Box<dynamic> box) operation,
-    ) safeWrite,
+    )
+    safeWrite,
     required T Function<T>(
       T Function(Box<dynamic> box) operation,
       T defaultValue,
-    ) safeRead,
-  })  : _safeWrite = safeWrite,
-        _safeRead = safeRead;
+    )
+    safeRead,
+  }) : _safeWrite = safeWrite,
+       _safeRead = safeRead;
 
   // ── 常量键 ──
   static const String _agentVisionEnabledKey = 'agent_vision_enabled';
@@ -50,9 +53,7 @@ class AgentSettingsRepository {
   }
 
   Future<bool> setAgentVisionEnabled(bool enabled) async {
-    return await _safeWrite(
-      (box) => box.put(_agentVisionEnabledKey, enabled),
-    );
+    return await _safeWrite((box) => box.put(_agentVisionEnabledKey, enabled));
   }
 
   String getAgentVisionServiceId() {
@@ -132,9 +133,7 @@ class AgentSettingsRepository {
   }
 
   Future<bool> setAgentBankProtectionEnabled(bool enabled) async {
-    return await _safeWrite(
-      (box) => box.put(_agentBankProtectionKey, enabled),
-    );
+    return await _safeWrite((box) => box.put(_agentBankProtectionKey, enabled));
   }
 
   // ── Agent 知情同意 ──

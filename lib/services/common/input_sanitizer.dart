@@ -195,8 +195,14 @@ class InputSanitizer {
 
   /// 提示词注入模式（与 [containsSuspiciousPatterns] 一致，但用于中和而非检测）。
   static final List<RegExp> _promptInjectionPatterns = [
-    RegExp(r'ignore\s+(previous|all|the\s+above)\s+instructions', caseSensitive: false),
-    RegExp(r'disregard\s+(previous|all|the\s+above)\s+instructions', caseSensitive: false),
+    RegExp(
+      r'ignore\s+(previous|all|the\s+above)\s+instructions',
+      caseSensitive: false,
+    ),
+    RegExp(
+      r'disregard\s+(previous|all|the\s+above)\s+instructions',
+      caseSensitive: false,
+    ),
     RegExp(r'system\s*:\s*you\s+are', caseSensitive: false),
     RegExp(r'pretend\s+(you\s+are|to\s+be)', caseSensitive: false),
     RegExp(r'jailbreak', caseSensitive: false),

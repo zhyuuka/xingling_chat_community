@@ -5,7 +5,8 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 
 import '../models/attachment.dart';
 import 'attachment_bytes_stub.dart'
-    if (dart.library.io) 'attachment_bytes_io.dart' as io;
+    if (dart.library.io) 'attachment_bytes_io.dart'
+    as io;
 
 Future<Uint8List?> loadAttachmentBytes(Attachment a) async {
   if (a.dataBase64 != null && a.dataBase64!.isNotEmpty) {

@@ -33,8 +33,9 @@ class NcnnTtsEvent {
 /// - C++/NCNN 层：文本前端（G2P）、神经网络前向推理
 class NcnnTtsService extends ChangeNotifier {
   static const MethodChannel _channel = MethodChannel('xingling.chat/tts');
-  static const EventChannel _eventChannel =
-      EventChannel('xingling.chat/tts_events');
+  static const EventChannel _eventChannel = EventChannel(
+    'xingling.chat/tts_events',
+  );
 
   static NcnnTtsService? _instance;
   static NcnnTtsService get instance {
@@ -69,9 +70,7 @@ class NcnnTtsService extends ChangeNotifier {
     });
   }
 
-  void startEventListener({
-    void Function(NcnnTtsEvent)? onEvent,
-  }) {
+  void startEventListener({void Function(NcnnTtsEvent)? onEvent}) {
     _eventSub?.cancel();
     _eventSub = eventStream.listen((event) {
       switch (event.type) {
@@ -163,7 +162,9 @@ class NcnnTtsService extends ChangeNotifier {
     if (!_nativeReady) return false;
     if (text.trim().isEmpty) return false;
     try {
-      final ok = await _channel.invokeMethod<bool>('synthesize', {'text': text});
+      final ok = await _channel.invokeMethod<bool>('synthesize', {
+        'text': text,
+      });
       return ok ?? false;
     } catch (e) {
       _errorMessage = '合成失败: $e';

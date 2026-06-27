@@ -22,9 +22,10 @@ class AiSettingsRepository {
   final Map<String, String?> _apiKeyCache;
   final Future<bool> Function(
     Future<dynamic> Function(Box<dynamic> box) operation,
-  ) _safeWrite;
+  )
+  _safeWrite;
   final T Function<T>(T Function(Box<dynamic> box) operation, T defaultValue)
-      _safeRead;
+  _safeRead;
   final VoidCallback _notifyListeners;
 
   /// 安全存储初始化标记（独立于 SettingsService，因为本类自己调用 init）
@@ -35,17 +36,19 @@ class AiSettingsRepository {
     required Map<String, String?> apiKeyCache,
     required Future<bool> Function(
       Future<dynamic> Function(Box<dynamic> box) operation,
-    ) safeWrite,
+    )
+    safeWrite,
     required T Function<T>(
       T Function(Box<dynamic> box) operation,
       T defaultValue,
-    ) safeRead,
+    )
+    safeRead,
     required VoidCallback notifyListeners,
-  })  : _secureStorage = secureStorage,
-        _apiKeyCache = apiKeyCache,
-        _safeWrite = safeWrite,
-        _safeRead = safeRead,
-        _notifyListeners = notifyListeners;
+  }) : _secureStorage = secureStorage,
+       _apiKeyCache = apiKeyCache,
+       _safeWrite = safeWrite,
+       _safeRead = safeRead,
+       _notifyListeners = notifyListeners;
 
   // ── 常量键 ──
   static const String _modelKey = 'model';
@@ -337,7 +340,9 @@ class AiSettingsRepository {
   }
 
   Future<bool> addCustomModelIdForService(
-      String serviceId, String modelId) async {
+    String serviceId,
+    String modelId,
+  ) async {
     final ids = getCustomModelIdsForService(serviceId);
     if (ids.contains(modelId)) return true;
     ids.add(modelId);
@@ -347,7 +352,9 @@ class AiSettingsRepository {
   }
 
   Future<bool> removeCustomModelIdForService(
-      String serviceId, String modelId) async {
+    String serviceId,
+    String modelId,
+  ) async {
     final ids = getCustomModelIdsForService(serviceId);
     ids.removeWhere((id) => id == modelId);
     final key = 'custom_model_ids_$serviceId';
@@ -359,8 +366,7 @@ class AiSettingsRepository {
 
   bool isAiAutoTitleEnabled() {
     return _safeRead<bool>(
-      (box) =>
-          (box.get(_aiAutoTitleEnabledKey) as bool?) ?? true,
+      (box) => (box.get(_aiAutoTitleEnabledKey) as bool?) ?? true,
       true,
     );
   }

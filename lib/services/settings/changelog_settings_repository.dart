@@ -10,24 +10,28 @@ class ChangelogSettingsRepository {
   // ── 依赖（通过构造函数注入）──
   final Future<bool> Function(
     Future<dynamic> Function(Box<dynamic> box) operation,
-  ) _safeWrite;
+  )
+  _safeWrite;
   final T Function<T>(T Function(Box<dynamic> box) operation, T defaultValue)
-      _safeRead;
+  _safeRead;
 
   ChangelogSettingsRepository({
     required Future<bool> Function(
       Future<dynamic> Function(Box<dynamic> box) operation,
-    ) safeWrite,
+    )
+    safeWrite,
     required T Function<T>(
       T Function(Box<dynamic> box) operation,
       T defaultValue,
-    ) safeRead,
-  })  : _safeWrite = safeWrite,
-        _safeRead = safeRead;
+    )
+    safeRead,
+  }) : _safeWrite = safeWrite,
+       _safeRead = safeRead;
 
   // ── 常量键 ──
   static const String _changelogModeKey = 'changelog_mode';
-  static const String _changelogDontRemindModeKey = 'changelog_dont_remind_mode';
+  static const String _changelogDontRemindModeKey =
+      'changelog_dont_remind_mode';
   static const String _changelogAiSearchEnabledKey =
       'changelog_ai_search_enabled';
   static const String _changelogDontRemindAiSearchKey =

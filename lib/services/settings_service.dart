@@ -78,43 +78,39 @@ class SettingsService extends ChangeNotifier {
 
   late final SearchSettingsRepository _searchSettings =
       SearchSettingsRepository(
-    secureStorage: _secureStorage,
-    apiKeyCache: _apiKeyCache,
-    safeWrite: _safeWrite,
-    safeRead: _safeRead,
-    notifyListeners: notifyListeners,
-  );
+        secureStorage: _secureStorage,
+        apiKeyCache: _apiKeyCache,
+        safeWrite: _safeWrite,
+        safeRead: _safeRead,
+        notifyListeners: notifyListeners,
+      );
 
   late final AppearanceSettingsRepository _appearanceSettings =
       AppearanceSettingsRepository(
-    boxGetter: () => _box,
-    safeWrite: _safeWrite,
-    safeRead: _safeRead,
-  );
+        boxGetter: () => _box,
+        safeWrite: _safeWrite,
+        safeRead: _safeRead,
+      );
 
   late final SpeechSettingsRepository _speechSettings =
       SpeechSettingsRepository(
-    boxGetter: () => _box,
-    safeWrite: _safeWrite,
-    safeRead: _safeRead,
-  );
+        boxGetter: () => _box,
+        safeWrite: _safeWrite,
+        safeRead: _safeRead,
+      );
 
   late final TtsSettingsRepository _ttsSettings = TtsSettingsRepository(
     boxGetter: () => _box,
     safeWrite: _safeWrite,
   );
 
-  late final AgentSettingsRepository _agentSettings =
-      AgentSettingsRepository(
+  late final AgentSettingsRepository _agentSettings = AgentSettingsRepository(
     safeWrite: _safeWrite,
     safeRead: _safeRead,
   );
 
   late final ChangelogSettingsRepository _changelogSettings =
-      ChangelogSettingsRepository(
-    safeWrite: _safeWrite,
-    safeRead: _safeRead,
-  );
+      ChangelogSettingsRepository(safeWrite: _safeWrite, safeRead: _safeRead);
 
   // 重试配置
   static const int _maxRetries = 3;
@@ -218,7 +214,9 @@ class SettingsService extends ChangeNotifier {
         // 预加载当前服务的 API Key 到缓存
         try {
           final serviceId = getAiServiceId();
-          final apiKey = await _aiSettings.getApiKeyFromSecureStorage(serviceId);
+          final apiKey = await _aiSettings.getApiKeyFromSecureStorage(
+            serviceId,
+          );
           if (apiKey != null && apiKey.isNotEmpty) {
             _apiKeyCache[serviceId] = apiKey;
           }
@@ -369,8 +367,10 @@ class SettingsService extends ChangeNotifier {
       _aiSettings.getCustomModelIdsForService(serviceId);
   Future<bool> addCustomModelIdForService(String serviceId, String modelId) =>
       _aiSettings.addCustomModelIdForService(serviceId, modelId);
-  Future<bool> removeCustomModelIdForService(String serviceId, String modelId) =>
-      _aiSettings.removeCustomModelIdForService(serviceId, modelId);
+  Future<bool> removeCustomModelIdForService(
+    String serviceId,
+    String modelId,
+  ) => _aiSettings.removeCustomModelIdForService(serviceId, modelId);
 
   bool isAiAutoTitleEnabled() => _aiSettings.isAiAutoTitleEnabled();
   Future<bool> setAiAutoTitleEnabled(bool enabled) =>
@@ -400,13 +400,11 @@ class SettingsService extends ChangeNotifier {
   Future<void> setSearchApiKey(String key) =>
       _searchSettings.setSearchApiKey(key);
 
-  String getGoogleSearchEngineId() =>
-      _searchSettings.getGoogleSearchEngineId();
+  String getGoogleSearchEngineId() => _searchSettings.getGoogleSearchEngineId();
   Future<void> setGoogleSearchEngineId(String cx) =>
       _searchSettings.setGoogleSearchEngineId(cx);
   String getSearXngUrl() => _searchSettings.getSearXngUrl();
-  Future<void> setSearXngUrl(String url) =>
-      _searchSettings.setSearXngUrl(url);
+  Future<void> setSearXngUrl(String url) => _searchSettings.setSearXngUrl(url);
 
   bool isSearchPrivacyShown() => _searchSettings.isSearchPrivacyShown();
   Future<bool> setSearchPrivacyShown(bool shown) =>
@@ -500,7 +498,8 @@ class SettingsService extends ChangeNotifier {
   Future<bool> setMessageButtonsAlwaysVisible(bool visible) =>
       _appearanceSettings.setMessageButtonsAlwaysVisible(visible);
 
-  bool isMessageDetailsEnabled() => _appearanceSettings.isMessageDetailsEnabled();
+  bool isMessageDetailsEnabled() =>
+      _appearanceSettings.isMessageDetailsEnabled();
   Future<bool> setMessageDetailsEnabled(bool enabled) =>
       _appearanceSettings.setMessageDetailsEnabled(enabled);
 
@@ -550,23 +549,17 @@ class SettingsService extends ChangeNotifier {
   Future<bool> setTtsEnabled(bool enabled) =>
       _ttsSettings.setTtsEnabled(enabled);
   bool isTtsAutoPlay() => _ttsSettings.isTtsAutoPlay();
-  Future<bool> setTtsAutoPlay(bool auto) =>
-      _ttsSettings.setTtsAutoPlay(auto);
+  Future<bool> setTtsAutoPlay(bool auto) => _ttsSettings.setTtsAutoPlay(auto);
   int getTtsSpeakerId() => _ttsSettings.getTtsSpeakerId();
-  Future<bool> setTtsSpeakerId(int id) =>
-      _ttsSettings.setTtsSpeakerId(id);
+  Future<bool> setTtsSpeakerId(int id) => _ttsSettings.setTtsSpeakerId(id);
   double getTtsSpeed() => _ttsSettings.getTtsSpeed();
-  Future<bool> setTtsSpeed(double speed) =>
-      _ttsSettings.setTtsSpeed(speed);
+  Future<bool> setTtsSpeed(double speed) => _ttsSettings.setTtsSpeed(speed);
   double getTtsPitch() => _ttsSettings.getTtsPitch();
-  Future<bool> setTtsPitch(double pitch) =>
-      _ttsSettings.setTtsPitch(pitch);
+  Future<bool> setTtsPitch(double pitch) => _ttsSettings.setTtsPitch(pitch);
   double getTtsEnergy() => _ttsSettings.getTtsEnergy();
-  Future<bool> setTtsEnergy(double energy) =>
-      _ttsSettings.setTtsEnergy(energy);
+  Future<bool> setTtsEnergy(double energy) => _ttsSettings.setTtsEnergy(energy);
   int getTtsMaxChars() => _ttsSettings.getTtsMaxChars();
-  Future<bool> setTtsMaxChars(int max) =>
-      _ttsSettings.setTtsMaxChars(max);
+  Future<bool> setTtsMaxChars(int max) => _ttsSettings.setTtsMaxChars(max);
 
   // ── Agent 子域（转发到 _agentSettings）──
 

@@ -31,30 +31,29 @@ class MessagePersistenceHelper {
   /// 3. 重试结果仅打日志，不再触发新的重试
   void saveMessagesWithRetry(String convId, List<Message> messages) {
     if (!_storageService.isInitialized) {
-      AppLogger.e(
-          '[MessagePersistence] 存储未就绪，跳过保存消息 convId=$convId');
+      AppLogger.e('[MessagePersistence] 存储未就绪，跳过保存消息 convId=$convId');
       _saveFailed = true;
       return;
     }
     _storageService.saveMessagesAsync(convId, messages).then((ok) {
       if (ok) {
         AppLogger.d(
-            '[MessagePersistence] 保存消息成功 convId=$convId, 消息数: ${messages.length}');
+          '[MessagePersistence] 保存消息成功 convId=$convId, 消息数: ${messages.length}',
+        );
         return;
       }
       AppLogger.e(
-          '[MessagePersistence] 保存消息失败 convId=$convId, 消息数: ${messages.length}');
+        '[MessagePersistence] 保存消息失败 convId=$convId, 消息数: ${messages.length}',
+      );
       _saveFailed = true;
       // 延迟 2s 重试一次：给底层 IO 一点恢复时间，避免立即重试再次失败
       Future.delayed(const Duration(seconds: 2), () {
         if (!_storageService.isInitialized) return;
         _storageService.saveMessagesAsync(convId, messages).then((retryOk) {
           if (retryOk) {
-            AppLogger.i(
-                '[MessagePersistence] 保存消息重试成功 convId=$convId');
+            AppLogger.i('[MessagePersistence] 保存消息重试成功 convId=$convId');
           } else {
-            AppLogger.e(
-                '[MessagePersistence] 保存消息重试仍失败 convId=$convId');
+            AppLogger.e('[MessagePersistence] 保存消息重试仍失败 convId=$convId');
           }
         });
       });

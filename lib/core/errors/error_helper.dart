@@ -35,7 +35,9 @@ class ErrorHelper {
       return const RateLimitError();
     }
 
-    if (message.contains('500') || message.contains('502') || message.contains('503')) {
+    if (message.contains('500') ||
+        message.contains('502') ||
+        message.contains('503')) {
       return const AiServiceError(
         message: '服务器暂时不可用，请稍后重试',
         code: AiServiceErrorCode.serverError,
@@ -85,7 +87,9 @@ class ErrorHelper {
 
   /// 判断是否应该显示"联系开发者"选项
   static bool shouldShowContactSupport(ChatError error) {
-    return !error.canRetry && error is! UserCancelledError && error is! ApiKeyError;
+    return !error.canRetry &&
+        error is! UserCancelledError &&
+        error is! ApiKeyError;
   }
 }
 

@@ -71,12 +71,16 @@ class MemoryProvider extends ChangeNotifier {
     try {
       if (!_isSnapshotReady) {
         _isSnapshotReady = await _snapshotService.init();
-        AppLogger.i('[MemoryProvider] 人格快照服务初始化: ${_isSnapshotReady ? "成功" : "失败"}');
+        AppLogger.i(
+          '[MemoryProvider] 人格快照服务初始化: ${_isSnapshotReady ? "成功" : "失败"}',
+        );
       }
       if (!_isRecoveryReady) {
         _recoveryService.configure(memuService: _memuService);
         _isRecoveryReady = await _recoveryService.init();
-        AppLogger.i('[MemoryProvider] 人格恢复服务初始化: ${_isRecoveryReady ? "成功" : "失败"}');
+        AppLogger.i(
+          '[MemoryProvider] 人格恢复服务初始化: ${_isRecoveryReady ? "成功" : "失败"}',
+        );
       }
     } catch (e) {
       AppLogger.e('[MemoryProvider] 人格保护系统初始化异常: $e');
@@ -453,10 +457,12 @@ class MemoryProvider extends ChangeNotifier {
 
     final allMemories = _memuService.getAllMemories();
     return allMemories
-        .where((m) =>
-            m.conversationId == conversationId &&
-            m.isActive &&
-            (m.type == MemoryType.longTerm || m.type == MemoryType.keyInfo))
+        .where(
+          (m) =>
+              m.conversationId == conversationId &&
+              m.isActive &&
+              (m.type == MemoryType.longTerm || m.type == MemoryType.keyInfo),
+        )
         .toList();
   }
 

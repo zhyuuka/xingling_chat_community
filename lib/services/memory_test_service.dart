@@ -429,9 +429,7 @@ class MemoryTestService extends ChangeNotifier {
 
         if (memories.isNotEmpty) {
           totalSuccess++;
-          addTestReport(
-            '查询 ${i + 1}: "$query" -> 找到 ${memories.length} 条相关记忆',
-          );
+          addTestReport('查询 ${i + 1}: "$query" -> 找到 ${memories.length} 条相关记忆');
         } else {
           addTestReport('查询 ${i + 1}: "$query" -> 未找到匹配记忆');
         }

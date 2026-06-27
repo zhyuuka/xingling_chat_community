@@ -77,20 +77,21 @@ class AgentStep {
   // ── 工厂构造：便于 Provider 创建不同状态的步骤 ──
 
   factory AgentStep.think(int index, String thought) => AgentStep(
-        index: index,
-        state: AgentStepState.think,
-        thought: thought,
-        timestamp: DateTime.now(),
-      );
+    index: index,
+    state: AgentStepState.think,
+    thought: thought,
+    timestamp: DateTime.now(),
+  );
 
   factory AgentStep.act(int index, AgentDecision decision) => AgentStep(
-        index: index,
-        state: AgentStepState.act,
-        decision: decision,
-        timestamp: DateTime.now(),
-      );
+    index: index,
+    state: AgentStepState.act,
+    decision: decision,
+    timestamp: DateTime.now(),
+  );
 
-  factory AgentStep.awaitConfirm(int index, AgentDecision decision) => AgentStep(
+  factory AgentStep.awaitConfirm(int index, AgentDecision decision) =>
+      AgentStep(
         index: index,
         state: AgentStepState.awaitingConfirm,
         decision: decision,
@@ -107,47 +108,47 @@ class AgentStep {
       );
 
   factory AgentStep.done(String summary) => AgentStep(
-        index: -1,
-        state: AgentStepState.done,
-        summary: summary,
-        timestamp: DateTime.now(),
-      );
+    index: -1,
+    state: AgentStepState.done,
+    summary: summary,
+    timestamp: DateTime.now(),
+  );
 
   factory AgentStep.error(String message) => AgentStep(
-        index: -1,
-        state: AgentStepState.error,
-        error: message,
-        timestamp: DateTime.now(),
-      );
+    index: -1,
+    state: AgentStepState.error,
+    error: message,
+    timestamp: DateTime.now(),
+  );
 
   factory AgentStep.stopped() => AgentStep(
-        index: -1,
-        state: AgentStepState.stopped,
-        timestamp: DateTime.now(),
-      );
+    index: -1,
+    state: AgentStepState.stopped,
+    timestamp: DateTime.now(),
+  );
 
   factory AgentStep.rejected() => AgentStep(
-        index: -1,
-        state: AgentStepState.rejected,
-        timestamp: DateTime.now(),
-      );
+    index: -1,
+    state: AgentStepState.rejected,
+    timestamp: DateTime.now(),
+  );
 
   factory AgentStep.maxStepsReached() => AgentStep(
-        index: -1,
-        state: AgentStepState.maxStepsReached,
-        timestamp: DateTime.now(),
-      );
+    index: -1,
+    state: AgentStepState.maxStepsReached,
+    timestamp: DateTime.now(),
+  );
 
   /// 转为 JSON（用于操作日志持久化）
   Map<String, dynamic> toJson() => {
-        'index': index,
-        'state': state.name,
-        'thought': thought,
-        'action': decision?.action.wireName,
-        'args': decision?.args,
-        'success': success,
-        'error': error,
-        'summary': summary,
-        'timestamp': timestamp.toIso8601String(),
-      };
+    'index': index,
+    'state': state.name,
+    'thought': thought,
+    'action': decision?.action.wireName,
+    'args': decision?.args,
+    'success': success,
+    'error': error,
+    'summary': summary,
+    'timestamp': timestamp.toIso8601String(),
+  };
 }

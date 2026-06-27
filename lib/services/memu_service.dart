@@ -703,10 +703,7 @@ class MemUService {
     final sortedEntries = wordCount.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
-    return sortedEntries
-        .take(10)
-        .map((entry) => entry.key)
-        .toList();
+    return sortedEntries.take(10).map((entry) => entry.key).toList();
   }
 
   /// 保存记忆片段
@@ -757,7 +754,10 @@ class MemUService {
         )
         .toList();
 
-    final searchableFragments = [...currentConvFragments, ...crossConvFragments];
+    final searchableFragments = [
+      ...currentConvFragments,
+      ...crossConvFragments,
+    ];
 
     if (searchableFragments.isEmpty) return [];
 

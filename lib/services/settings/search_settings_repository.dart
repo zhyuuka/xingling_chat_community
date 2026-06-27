@@ -15,9 +15,10 @@ class SearchSettingsRepository {
   final Map<String, String?> _apiKeyCache;
   final Future<bool> Function(
     Future<dynamic> Function(Box<dynamic> box) operation,
-  ) _safeWrite;
+  )
+  _safeWrite;
   final T Function<T>(T Function(Box<dynamic> box) operation, T defaultValue)
-      _safeRead;
+  _safeRead;
   final VoidCallback _notifyListeners;
 
   /// 安全存储初始化标记
@@ -28,17 +29,19 @@ class SearchSettingsRepository {
     required Map<String, String?> apiKeyCache,
     required Future<bool> Function(
       Future<dynamic> Function(Box<dynamic> box) operation,
-    ) safeWrite,
+    )
+    safeWrite,
     required T Function<T>(
       T Function(Box<dynamic> box) operation,
       T defaultValue,
-    ) safeRead,
+    )
+    safeRead,
     required VoidCallback notifyListeners,
-  })  : _secureStorage = secureStorage,
-        _apiKeyCache = apiKeyCache,
-        _safeWrite = safeWrite,
-        _safeRead = safeRead,
-        _notifyListeners = notifyListeners;
+  }) : _secureStorage = secureStorage,
+       _apiKeyCache = apiKeyCache,
+       _safeWrite = safeWrite,
+       _safeRead = safeRead,
+       _notifyListeners = notifyListeners;
 
   // ── 常量键 ──
   static const String _searchEnabledKey = 'search_enabled';

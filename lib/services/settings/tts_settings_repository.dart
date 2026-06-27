@@ -10,15 +10,17 @@ class TtsSettingsRepository {
   final Box<dynamic>? Function() _boxGetter;
   final Future<bool> Function(
     Future<dynamic> Function(Box<dynamic> box) operation,
-  ) _safeWrite;
+  )
+  _safeWrite;
 
   TtsSettingsRepository({
     required Box<dynamic>? Function() boxGetter,
     required Future<bool> Function(
       Future<dynamic> Function(Box<dynamic> box) operation,
-    ) safeWrite,
-  })  : _boxGetter = boxGetter,
-        _safeWrite = safeWrite;
+    )
+    safeWrite,
+  }) : _boxGetter = boxGetter,
+       _safeWrite = safeWrite;
 
   // ── 常量键 ──
   static const String _ttsEnabledKey = 'tts_enabled';
@@ -49,10 +51,7 @@ class TtsSettingsRepository {
   // ── NCNN TTS（本地语音播报）──
 
   bool isTtsEnabled() {
-    return _boxGetter()?.get(
-          _ttsEnabledKey,
-          defaultValue: defaultTtsEnabled,
-        ) ??
+    return _boxGetter()?.get(_ttsEnabledKey, defaultValue: defaultTtsEnabled) ??
         defaultTtsEnabled;
   }
 
@@ -85,10 +84,7 @@ class TtsSettingsRepository {
   }
 
   double getTtsSpeed() {
-    return _boxGetter()?.get(
-          _ttsSpeedKey,
-          defaultValue: defaultTtsSpeed,
-        ) ??
+    return _boxGetter()?.get(_ttsSpeedKey, defaultValue: defaultTtsSpeed) ??
         defaultTtsSpeed;
   }
 
@@ -98,10 +94,7 @@ class TtsSettingsRepository {
   }
 
   double getTtsPitch() {
-    return _boxGetter()?.get(
-          _ttsPitchKey,
-          defaultValue: defaultTtsPitch,
-        ) ??
+    return _boxGetter()?.get(_ttsPitchKey, defaultValue: defaultTtsPitch) ??
         defaultTtsPitch;
   }
 
@@ -111,10 +104,7 @@ class TtsSettingsRepository {
   }
 
   double getTtsEnergy() {
-    return _boxGetter()?.get(
-          _ttsEnergyKey,
-          defaultValue: defaultTtsEnergy,
-        ) ??
+    return _boxGetter()?.get(_ttsEnergyKey, defaultValue: defaultTtsEnergy) ??
         defaultTtsEnergy;
   }
 

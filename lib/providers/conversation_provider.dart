@@ -58,15 +58,13 @@ class ConversationProvider extends ChangeNotifier {
         // 为什么用 async IIFE 而非 catchError：catchError 的 onError 类型签名要求返回 bool，
         // 与 Future<void> 不匹配，会触发 body_might_complete_normally_catch_error warning。
         // async IIFE + try-catch 完全避免类型陷阱，且语义更清晰。
-        unawaited(
-          () async {
-            try {
-              await _settingsService.setLastConversationId(id);
-            } catch (e) {
-              AppLogger.e('[ConversationProvider] 保存最后会话 id 失败: $e');
-            }
-          }(),
-        );
+        unawaited(() async {
+          try {
+            await _settingsService.setLastConversationId(id);
+          } catch (e) {
+            AppLogger.e('[ConversationProvider] 保存最后会话 id 失败: $e');
+          }
+        }());
       }
       notifyListeners();
     }
@@ -201,7 +199,9 @@ class ConversationProvider extends ChangeNotifier {
           _currentConversation = _conversations.first;
           if (_settingsReady) {
             // N6: async 方法中直接 await，避免错误静默丢失
-            await _settingsService.setLastConversationId(_currentConversation!.id);
+            await _settingsService.setLastConversationId(
+              _currentConversation!.id,
+            );
           }
           // 切换到新会话后按需加载 base64
           await loadCurrentAppearanceAsync(_currentConversation!.id);

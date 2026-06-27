@@ -220,9 +220,7 @@ class AiServiceSwitcher {
     }
     final messages = await storageService.getMessagesAsync(currentConv.id);
     setMessages(messages);
-    AppLogger.d(
-      '[AiServiceSwitcher] 加载到 ${messages.length} 条消息',
-    );
+    AppLogger.d('[AiServiceSwitcher] 加载到 ${messages.length} 条消息');
   }
 
   /// 应用高级参数到 AI 服务实例

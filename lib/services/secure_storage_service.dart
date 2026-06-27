@@ -299,6 +299,8 @@ extension SecureStorageApiKeys on SecureStorageService {
 
   // ── 云端语音识别 ──
 
-  Future<String?> getCloudSpeechApiKey() async => await getApiKey('cloud_speech');
-  Future<bool> setCloudSpeechApiKey(String key) async => await setApiKey('cloud_speech', key);
+  Future<String?> getCloudSpeechApiKey() async =>
+      await getApiKey('cloud_speech');
+  Future<bool> setCloudSpeechApiKey(String key) async =>
+      await setApiKey('cloud_speech', key);
 }

@@ -71,28 +71,27 @@ class AgentTask {
     DateTime? finishedAt,
     String? summary,
     String? error,
-  }) =>
-      AgentTask(
-        id: id,
-        goal: goal,
-        aiServiceId: aiServiceId,
-        visionServiceId: visionServiceId,
-        state: state ?? this.state,
-        createdAt: createdAt,
-        finishedAt: finishedAt ?? this.finishedAt,
-        summary: summary ?? this.summary,
-        error: error ?? this.error,
-      );
+  }) => AgentTask(
+    id: id,
+    goal: goal,
+    aiServiceId: aiServiceId,
+    visionServiceId: visionServiceId,
+    state: state ?? this.state,
+    createdAt: createdAt,
+    finishedAt: finishedAt ?? this.finishedAt,
+    summary: summary ?? this.summary,
+    error: error ?? this.error,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'goal': goal,
-        'aiServiceId': aiServiceId,
-        'visionServiceId': visionServiceId,
-        'state': state.name,
-        'createdAt': createdAt.toIso8601String(),
-        'finishedAt': finishedAt?.toIso8601String(),
-        'summary': summary,
-        'error': error,
-      };
+    'id': id,
+    'goal': goal,
+    'aiServiceId': aiServiceId,
+    'visionServiceId': visionServiceId,
+    'state': state.name,
+    'createdAt': createdAt.toIso8601String(),
+    'finishedAt': finishedAt?.toIso8601String(),
+    'summary': summary,
+    'error': error,
+  };
 }

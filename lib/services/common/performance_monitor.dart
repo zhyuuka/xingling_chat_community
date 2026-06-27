@@ -6,7 +6,8 @@ class PerfSpan {
   DateTime? endTime;
   String? metadata;
   bool get isFinished => endTime != null;
-  Duration get duration => endTime != null ? endTime!.difference(startTime) : Duration.zero;
+  Duration get duration =>
+      endTime != null ? endTime!.difference(startTime) : Duration.zero;
 
   PerfSpan({required this.name, required this.startTime});
 }
@@ -27,12 +28,14 @@ class PerfRecord {
   double get durationMs => duration.inMicroseconds / 1000.0;
 
   @override
-  String toString() => '[$name] ${durationMs.toStringAsFixed(1)}ms${metadata != null ? " ($metadata)" : ""}';
+  String toString() =>
+      '[$name] ${durationMs.toStringAsFixed(1)}ms${metadata != null ? " ($metadata)" : ""}';
 }
 
 class PerformanceMonitor {
   static PerformanceMonitor? _instance;
-  static PerformanceMonitor get instance => _instance ??= PerformanceMonitor._();
+  static PerformanceMonitor get instance =>
+      _instance ??= PerformanceMonitor._();
 
   PerformanceMonitor._();
 
@@ -91,7 +94,11 @@ class PerformanceMonitor {
     }
   }
 
-  Future<T> trace<T>(String name, Future<T> Function() fn, {String? metadata}) async {
+  Future<T> trace<T>(
+    String name,
+    Future<T> Function() fn, {
+    String? metadata,
+  }) async {
     startSpan(name, metadata: metadata);
     try {
       final result = await fn();
@@ -139,10 +146,14 @@ class PerformanceMonitor {
       return {'count': 0, 'avgMs': 0.0, 'maxMs': 0.0, 'p95Ms': 0.0};
     }
 
-    final durations = records.map((r) => r.duration.inMicroseconds).toList()..sort();
+    final durations = records.map((r) => r.duration.inMicroseconds).toList()
+      ..sort();
     final total = durations.reduce((a, b) => a + b);
     final avg = total / durations.length;
-    final p95Idx = (durations.length * 0.95).toInt().clamp(0, durations.length - 1);
+    final p95Idx = (durations.length * 0.95).toInt().clamp(
+      0,
+      durations.length - 1,
+    );
 
     return {
       'count': durations.length,
@@ -161,7 +172,8 @@ class PerformanceMonitor {
     }
 
     return groups.map((key, records) {
-      final durations = records.map((r) => r.duration.inMicroseconds).toList()..sort();
+      final durations = records.map((r) => r.duration.inMicroseconds).toList()
+        ..sort();
       final total = durations.reduce((a, b) => a + b);
 
       return MapEntry(key, {

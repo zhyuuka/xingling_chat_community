@@ -86,16 +86,18 @@ class BatchWriteScheduler {
       // 用 unawaited 标记 fire-and-forget：这里只需在新任务完成时联动完成旧任务，
       // 不需要 await；catchError 防止联动逻辑异常被静默吞掉
       unawaited(
-        task.completer.future.then((result) {
-          if (!existing.completer.isCompleted) {
-            existing.completer.complete(result);
-          }
-        }).catchError((Object e) {
-          AppLogger.e('[BatchScheduler] 链接旧任务 completer 失败: $e');
-          if (!existing.completer.isCompleted) {
-            existing.completer.complete(false);
-          }
-        }),
+        task.completer.future
+            .then((result) {
+              if (!existing.completer.isCompleted) {
+                existing.completer.complete(result);
+              }
+            })
+            .catchError((Object e) {
+              AppLogger.e('[BatchScheduler] 链接旧任务 completer 失败: $e');
+              if (!existing.completer.isCompleted) {
+                existing.completer.complete(false);
+              }
+            }),
       );
     }
 

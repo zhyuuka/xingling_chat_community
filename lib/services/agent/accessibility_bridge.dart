@@ -17,12 +17,8 @@ class BridgeResult<T> {
   final T? data;
   final String? error;
 
-  const BridgeResult.success(this.data)
-      : success = true,
-        error = null;
-  const BridgeResult.failure(this.error)
-      : success = false,
-        data = null;
+  const BridgeResult.success(this.data) : success = true, error = null;
+  const BridgeResult.failure(this.error) : success = false, data = null;
 
   /// 链式取值，失败时返回默认值
   T or(T defaultValue) => success ? (data ?? defaultValue) : defaultValue;
@@ -103,8 +99,7 @@ class AccessibilityBridge {
       return BridgeResult.failure(res.error ?? 'capture_failed');
     }
     try {
-      final tree = UiTree.fromJson(
-          Map<String, dynamic>.from(res.data as Map));
+      final tree = UiTree.fromJson(Map<String, dynamic>.from(res.data as Map));
       return BridgeResult.success(tree);
     } catch (e) {
       AppLogger.e('[AgentBridge] captureUiTree 解析失败', e);
@@ -144,20 +139,22 @@ class AccessibilityBridge {
   Future<BridgeResult<void>> doubleTap(int x, int y) =>
       _invokeVoid('doubleTap', {'x': x, 'y': y});
 
-  Future<BridgeResult<void>> longPress(int x, int y,
-          {int durationMs = 1000}) =>
+  Future<BridgeResult<void>> longPress(int x, int y, {int durationMs = 1000}) =>
       _invokeVoid('longPress', {'x': x, 'y': y, 'durationMs': durationMs});
 
   Future<BridgeResult<void>> swipe(
-          int startX, int startY, int endX, int endY,
-          {int durationMs = 300}) =>
-      _invokeVoid('swipe', {
-        'startX': startX,
-        'startY': startY,
-        'endX': endX,
-        'endY': endY,
-        'durationMs': durationMs,
-      });
+    int startX,
+    int startY,
+    int endX,
+    int endY, {
+    int durationMs = 300,
+  }) => _invokeVoid('swipe', {
+    'startX': startX,
+    'startY': startY,
+    'endX': endX,
+    'endY': endY,
+    'durationMs': durationMs,
+  });
 
   Future<BridgeResult<void>> pressBack() => _invokeVoid('pressBack', {});
 
@@ -183,7 +180,7 @@ class AccessibilityBridge {
       _invokeVoid('launchApp', {'packageName': packageName});
 
   Future<BridgeResult<({String package, String activity})>>
-      getForegroundApp() async {
+  getForegroundApp() async {
     if (!isSupported) {
       return const BridgeResult.failure('platform_not_supported');
     }
@@ -200,7 +197,7 @@ class AccessibilityBridge {
 
   /// 获取已安装的可启动 App 列表
   Future<BridgeResult<List<({String package, String label})>>>
-      getInstalledApps() async {
+  getInstalledApps() async {
     if (!isSupported) {
       return const BridgeResult.failure('platform_not_supported');
     }
@@ -223,8 +220,9 @@ class AccessibilityBridge {
 
   // ── 通知 ──
 
-  Future<BridgeResult<List<Map<String, dynamic>>>> readNotifications(
-      {int limit = 50}) async {
+  Future<BridgeResult<List<Map<String, dynamic>>>> readNotifications({
+    int limit = 50,
+  }) async {
     if (!isSupported) {
       return const BridgeResult.failure('platform_not_supported');
     }
@@ -275,12 +273,13 @@ class AccessibilityBridge {
   Stream<AgentEvent> get events {
     _eventStream ??= _eventChannel
         .receiveBroadcastStream()
-        .map((event) => AgentEvent.fromMap(
-              Map<String, dynamic>.from(event as Map),
-            ))
+        .map(
+          (event) =>
+              AgentEvent.fromMap(Map<String, dynamic>.from(event as Map)),
+        )
         .handleError((e) {
-      AppLogger.e('[AgentBridge] 事件流错误', e);
-    });
+          AppLogger.e('[AgentBridge] 事件流错误', e);
+        });
     return _eventStream!;
   }
 
@@ -288,8 +287,11 @@ class AccessibilityBridge {
 
   /// 统一的 MethodChannel 调用封装
   /// 为什么这样做：所有调用走同一入口，便于日志、错误处理、平台判断
-  Future<BridgeResult<T>> _invoke<T>(String method, Map<String, dynamic> args,
-      {T? defaultValue}) async {
+  Future<BridgeResult<T>> _invoke<T>(
+    String method,
+    Map<String, dynamic> args, {
+    T? defaultValue,
+  }) async {
     try {
       final result = await _methodChannel.invokeMethod<T>(method, args);
       return BridgeResult.success(result ?? defaultValue as T);
@@ -307,7 +309,9 @@ class AccessibilityBridge {
 
   /// 无返回值的调用封装
   Future<BridgeResult<void>> _invokeVoid(
-      String method, Map<String, dynamic> args) async {
+    String method,
+    Map<String, dynamic> args,
+  ) async {
     final res = await _invoke<bool>(method, args, defaultValue: false);
     if (res.success && (res.data ?? false)) {
       return const BridgeResult.success(null);

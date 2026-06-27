@@ -77,7 +77,8 @@ class UiNode {
       visibleToUser: (json['visibleToUser'] as bool?) ?? true,
       isPassword: (json['isPassword'] as bool?) ?? false,
       depth: (json['depth'] as num?)?.toInt() ?? 0,
-      children: (json['children'] as List?)
+      children:
+          (json['children'] as List?)
               ?.map((e) => UiNode.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
@@ -129,7 +130,8 @@ class UiTree {
       screenWidth: (screenSize?['width'] as num?)?.toInt() ?? 0,
       screenHeight: (screenSize?['height'] as num?)?.toInt() ?? 0,
       packageName: (json['package'] as String?) ?? '',
-      roots: (json['nodes'] as List?)
+      roots:
+          (json['nodes'] as List?)
               ?.map((e) => UiNode.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],

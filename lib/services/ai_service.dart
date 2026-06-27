@@ -294,11 +294,14 @@ class _SseSecurityInterceptor extends Interceptor {
   void onResponse(Response response, ResponseInterceptorHandler next) {
     final contentType = response.headers.value('content-type') ?? '';
 
-    final isAllowed = _allowedContentTypes.any((ct) =>
-        contentType.toLowerCase().contains(ct));
+    final isAllowed = _allowedContentTypes.any(
+      (ct) => contentType.toLowerCase().contains(ct),
+    );
 
     if (!isAllowed && contentType.isNotEmpty) {
-      AppLogger.w('[SseSecurity] 可疑 Content-Type: $contentType from ${response.requestOptions.uri}');
+      AppLogger.w(
+        '[SseSecurity] 可疑 Content-Type: $contentType from ${response.requestOptions.uri}',
+      );
     }
 
     next.next(response);

@@ -207,7 +207,9 @@ class MemoryConflictResolver {
 
   void dispose() {
     _instance = null;
-    AppLogger.i('[ConflictResolver] 已关闭 (总解决: $_totalResolutions, 自动: $_autoResolutions)');
+    AppLogger.i(
+      '[ConflictResolver] 已关闭 (总解决: $_totalResolutions, 自动: $_autoResolutions)',
+    );
   }
 }
 

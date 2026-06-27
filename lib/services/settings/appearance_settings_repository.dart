@@ -11,22 +11,25 @@ class AppearanceSettingsRepository {
   final Box<dynamic>? Function() _boxGetter;
   final Future<bool> Function(
     Future<dynamic> Function(Box<dynamic> box) operation,
-  ) _safeWrite;
+  )
+  _safeWrite;
   final T Function<T>(T Function(Box<dynamic> box) operation, T defaultValue)
-      _safeRead;
+  _safeRead;
 
   AppearanceSettingsRepository({
     required Box<dynamic>? Function() boxGetter,
     required Future<bool> Function(
       Future<dynamic> Function(Box<dynamic> box) operation,
-    ) safeWrite,
+    )
+    safeWrite,
     required T Function<T>(
       T Function(Box<dynamic> box) operation,
       T defaultValue,
-    ) safeRead,
-  })  : _boxGetter = boxGetter,
-        _safeWrite = safeWrite,
-        _safeRead = safeRead;
+    )
+    safeRead,
+  }) : _boxGetter = boxGetter,
+       _safeWrite = safeWrite,
+       _safeRead = safeRead;
 
   // ── 常量键 ──
   static const String _assistantNameKey = 'assistant_name';
@@ -172,7 +175,9 @@ class AppearanceSettingsRepository {
   }
 
   Future<bool> setUiAnimationSpeed(int speed) async {
-    return await _safeWrite((box) => box.put(_uiAnimationSpeedKey, speed.clamp(0, 3)));
+    return await _safeWrite(
+      (box) => box.put(_uiAnimationSpeedKey, speed.clamp(0, 3)),
+    );
   }
 
   int getUiTransitionStyle() {
@@ -240,10 +245,7 @@ class AppearanceSettingsRepository {
 
   Future<bool> setChatBubbleWidthPercent(int percent) async {
     return await _safeWrite(
-      (box) => box.put(
-        _chatBubbleWidthPercentKey,
-        percent.clamp(50, 90),
-      ),
+      (box) => box.put(_chatBubbleWidthPercentKey, percent.clamp(50, 90)),
     );
   }
 
@@ -258,10 +260,7 @@ class AppearanceSettingsRepository {
 
   Future<bool> setFontSizeScale(double scale) async {
     return await _safeWrite(
-      (box) => box.put(
-        _fontSizeScaleKey,
-        scale.clamp(0.8, 1.5),
-      ),
+      (box) => box.put(_fontSizeScaleKey, scale.clamp(0.8, 1.5)),
     );
   }
 

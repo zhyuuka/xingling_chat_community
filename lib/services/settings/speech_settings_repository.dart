@@ -9,24 +9,27 @@ class SpeechSettingsRepository {
   // ── 依赖（通过构造函数注入）──
   final Future<bool> Function(
     Future<dynamic> Function(Box<dynamic> box) operation,
-  ) _safeWrite;
+  )
+  _safeWrite;
 
   final T Function<T>(T Function(Box<dynamic> box) operation, T defaultValue)
-      _safeRead;
+  _safeRead;
   final Box<dynamic>? Function() _boxGetter;
 
   SpeechSettingsRepository({
     required Box<dynamic>? Function() boxGetter,
     required Future<bool> Function(
       Future<dynamic> Function(Box<dynamic> box) operation,
-    ) safeWrite,
+    )
+    safeWrite,
     required T Function<T>(
       T Function(Box<dynamic> box) operation,
       T defaultValue,
-    ) safeRead,
-  })  : _boxGetter = boxGetter,
-        _safeWrite = safeWrite,
-        _safeRead = safeRead;
+    )
+    safeRead,
+  }) : _boxGetter = boxGetter,
+       _safeWrite = safeWrite,
+       _safeRead = safeRead;
 
   // ── 常量键 ──
   static const String _cloudSpeechEnabledKey = 'cloud_speech_enabled';

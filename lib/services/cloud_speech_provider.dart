@@ -6,11 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'settings_service.dart';
 import 'secure_storage_service.dart';
 
-enum CloudSpeechProviderType {
-  openaiWhisper,
-  xunfei,
-  tongyi,
-}
+enum CloudSpeechProviderType { openaiWhisper, xunfei, tongyi }
 
 enum CloudSpeechState { idle, recording, uploading, recognizing, error, done }
 
@@ -72,12 +68,16 @@ class OpenAIWhisperProvider extends CloudSpeechProvider {
   Future<bool> validateConfig({required String apiKey, String? baseUrl}) async {
     if (apiKey.isEmpty) return false;
     try {
-      final dio = Dio(BaseOptions(
-        baseUrl: baseUrl?.trim().isEmpty == true ? _defaultBaseUrl : (baseUrl ?? _defaultBaseUrl),
-        headers: {'Authorization': 'Bearer $apiKey'},
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
-      ));
+      final dio = Dio(
+        BaseOptions(
+          baseUrl: baseUrl?.trim().isEmpty == true
+              ? _defaultBaseUrl
+              : (baseUrl ?? _defaultBaseUrl),
+          headers: {'Authorization': 'Bearer $apiKey'},
+          connectTimeout: const Duration(seconds: 10),
+          receiveTimeout: const Duration(seconds: 10),
+        ),
+      );
       final response = await dio.get('/models');
       return response.statusCode == 200;
     } catch (_) {
@@ -86,7 +86,10 @@ class OpenAIWhisperProvider extends CloudSpeechProvider {
   }
 
   @override
-  Future<CloudSpeechResult> recognize(File audioFile, {String? language}) async {
+  Future<CloudSpeechResult> recognize(
+    File audioFile, {
+    String? language,
+  }) async {
     try {
       final apiKey = await _getApiKey();
       final baseUrl = await _getBaseUrl();
@@ -101,17 +104,22 @@ class OpenAIWhisperProvider extends CloudSpeechProvider {
         );
       }
 
-      final dio = Dio(BaseOptions(
-        baseUrl: baseUrl.trim().isEmpty ? _defaultBaseUrl : baseUrl,
-        headers: {'Authorization': 'Bearer $apiKey'},
-        connectTimeout: const Duration(seconds: 30),
-        sendTimeout: const Duration(seconds: 120),
-        receiveTimeout: const Duration(seconds: 120),
-      ));
+      final dio = Dio(
+        BaseOptions(
+          baseUrl: baseUrl.trim().isEmpty ? _defaultBaseUrl : baseUrl,
+          headers: {'Authorization': 'Bearer $apiKey'},
+          connectTimeout: const Duration(seconds: 30),
+          sendTimeout: const Duration(seconds: 120),
+          receiveTimeout: const Duration(seconds: 120),
+        ),
+      );
 
       final fileName = audioFile.path.split('/').last;
       final formData = FormData.fromMap({
-        'file': await MultipartFile.fromFile(audioFile.path, filename: fileName),
+        'file': await MultipartFile.fromFile(
+          audioFile.path,
+          filename: fileName,
+        ),
         'model': 'whisper-1',
         'language': language ?? 'zh',
         'response_format': 'verbose_json',
@@ -131,7 +139,8 @@ class OpenAIWhisperProvider extends CloudSpeechProvider {
           isFinal: false,
           confidence: 0,
           provider: type,
-          errorMessage: 'API 错误 (${response.statusCode}): ${response.statusMessage}',
+          errorMessage:
+              'API 错误 (${response.statusCode}): ${response.statusMessage}',
         );
       }
 
@@ -147,7 +156,9 @@ class OpenAIWhisperProvider extends CloudSpeechProvider {
         avgConfidence = sum / segments.length;
       }
 
-      debugPrint('[OpenAIWhisper] 识别完成: "$text" (置信度: ${avgConfidence.toStringAsFixed(2)})');
+      debugPrint(
+        '[OpenAIWhisper] 识别完成: "$text" (置信度: ${avgConfidence.toStringAsFixed(2)})',
+      );
 
       return CloudSpeechResult(
         text: text,
@@ -156,7 +167,8 @@ class OpenAIWhisperProvider extends CloudSpeechProvider {
         provider: type,
       );
     } on DioException catch (e) {
-      final msg = e.response?.data?['error']?['message']?.toString() ?? e.message;
+      final msg =
+          e.response?.data?['error']?['message']?.toString() ?? e.message;
       debugPrint('[OpenAIWhisper] 网络错误: $msg');
       return CloudSpeechResult(
         text: '',
@@ -208,7 +220,10 @@ class XunfeiSttProvider extends CloudSpeechProvider {
   }
 
   @override
-  Future<CloudSpeechResult> recognize(File audioFile, {String? language}) async {
+  Future<CloudSpeechResult> recognize(
+    File audioFile, {
+    String? language,
+  }) async {
     return CloudSpeechResult(
       text: '',
       isFinal: false,
@@ -238,7 +253,10 @@ class TongyiParaformerProvider extends CloudSpeechProvider {
   }
 
   @override
-  Future<CloudSpeechResult> recognize(File audioFile, {String? language}) async {
+  Future<CloudSpeechResult> recognize(
+    File audioFile, {
+    String? language,
+  }) async {
     try {
       final apiKey = await _getApiKey();
 
@@ -252,13 +270,15 @@ class TongyiParaformerProvider extends CloudSpeechProvider {
         );
       }
 
-      final dio = Dio(BaseOptions(
-        baseUrl: 'https://dashscope.aliyuncs.com/api/v1',
-        headers: {'Authorization': 'Bearer $apiKey'},
-        connectTimeout: const Duration(seconds: 30),
-        sendTimeout: const Duration(seconds: 120),
-        receiveTimeout: const Duration(seconds: 120),
-      ));
+      final dio = Dio(
+        BaseOptions(
+          baseUrl: 'https://dashscope.aliyuncs.com/api/v1',
+          headers: {'Authorization': 'Bearer $apiKey'},
+          connectTimeout: const Duration(seconds: 30),
+          sendTimeout: const Duration(seconds: 120),
+          receiveTimeout: const Duration(seconds: 120),
+        ),
+      );
 
       final formData = FormData.fromMap({
         'file': await MultipartFile.fromFile(audioFile.path),
@@ -277,7 +297,8 @@ class TongyiParaformerProvider extends CloudSpeechProvider {
       );
 
       if (response.statusCode != 200) {
-        final errorMsg = response.data?['message']?.toString() ?? response.statusMessage;
+        final errorMsg =
+            response.data?['message']?.toString() ?? response.statusMessage;
         return CloudSpeechResult(
           text: '',
           isFinal: false,
@@ -289,7 +310,10 @@ class TongyiParaformerProvider extends CloudSpeechProvider {
 
       final data = response.data;
       final output = data['output'];
-      final text = output?['sentence']?.map((s) => s['text']?.toString()).join('') ?? output?['text'] ?? '';
+      final text =
+          output?['sentence']?.map((s) => s['text']?.toString()).join('') ??
+          output?['text'] ??
+          '';
 
       debugPrint('[TongyiParaformer] 识别完成: "$text"');
 

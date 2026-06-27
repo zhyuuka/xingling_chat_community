@@ -76,7 +76,8 @@ class ChatStreamingController {
   void throttledNotify() {
     final currentLen = _streamingContent.length;
     // 首次（_lastNotifiedStreamLength == 0）或内容增长超 8 字符才考虑通知。
-    final shouldNotify = _lastNotifiedStreamLength == 0 ||
+    final shouldNotify =
+        _lastNotifiedStreamLength == 0 ||
         currentLen - _lastNotifiedStreamLength >= 8;
     if (!shouldNotify) return;
 

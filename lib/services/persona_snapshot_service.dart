@@ -40,16 +40,15 @@ class PersonaSnapshot {
   });
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'conversationId': conversationId,
-        'conversationName': conversationName,
-        'systemPrompt': systemPrompt,
-        'personaMemories':
-            personaMemories.map((m) => m.toJson()).toList(),
-        'createdAt': createdAt.toIso8601String(),
-        'triggerReason': triggerReason,
-        'source': source,
-      };
+    'id': id,
+    'conversationId': conversationId,
+    'conversationName': conversationName,
+    'systemPrompt': systemPrompt,
+    'personaMemories': personaMemories.map((m) => m.toJson()).toList(),
+    'createdAt': createdAt.toIso8601String(),
+    'triggerReason': triggerReason,
+    'source': source,
+  };
 
   factory PersonaSnapshot.fromJson(Map<String, dynamic> json) {
     return PersonaSnapshot(
@@ -57,7 +56,8 @@ class PersonaSnapshot {
       conversationId: json['conversationId'] as String? ?? '',
       conversationName: json['conversationName'] as String? ?? '',
       systemPrompt: json['systemPrompt'] as String? ?? '',
-      personaMemories: (json['personaMemories'] as List<dynamic>?)
+      personaMemories:
+          (json['personaMemories'] as List<dynamic>?)
               ?.map((m) => MemoryFragment.fromJson(m as Map<String, dynamic>))
               .toList() ??
           [],
@@ -70,8 +70,7 @@ class PersonaSnapshot {
   }
 
   /// 快照是否包含有效的人格信息
-  bool get hasPersona =>
-      systemPrompt.isNotEmpty || personaMemories.isNotEmpty;
+  bool get hasPersona => systemPrompt.isNotEmpty || personaMemories.isNotEmpty;
 }
 
 /// 人格快照服务 - 定期和事件驱动的人格状态快照
@@ -221,8 +220,7 @@ class PersonaSnapshotService {
 
     // 计算当前记忆内容 hash，用于检测 personaMemories 是否变化。
     // 为什么用 hash：O(n) 拼接 + hashCode，成本极低，无需存储原始内容。
-    final memoryHash =
-        personaMemories.map((m) => m.content).join('|').hashCode;
+    final memoryHash = personaMemories.map((m) => m.content).join('|').hashCode;
     final lastHash = _lastKnownMemoryHash[conversationId];
 
     bool shouldSnapshot = false;
@@ -339,7 +337,9 @@ class PersonaSnapshotService {
           '${exportDir.path}/snapshots_${DateTime.now().millisecondsSinceEpoch}.json';
       File(filePath).writeAsStringSync(jsonEncode(exportData));
 
-      AppLogger.i('[PersonaSnapshot] 已导出 ${allSnapshots.length} 个快照到: $filePath');
+      AppLogger.i(
+        '[PersonaSnapshot] 已导出 ${allSnapshots.length} 个快照到: $filePath',
+      );
       return filePath;
     } catch (e) {
       AppLogger.e('[PersonaSnapshot] 导出快照失败: $e');
@@ -382,8 +382,12 @@ class PersonaSnapshotService {
     if (snapshots.length <= _maxSnapshotsPerConversation) return;
 
     // 保留 pre_change 类型的快照优先级最高
-    final preChangeSnaps = snapshots.where((s) => s.source == 'pre_change').toList();
-    final otherSnaps = snapshots.where((s) => s.source != 'pre_change').toList();
+    final preChangeSnaps = snapshots
+        .where((s) => s.source == 'pre_change')
+        .toList();
+    final otherSnaps = snapshots
+        .where((s) => s.source != 'pre_change')
+        .toList();
 
     // pre_change快照全部保留（但不超过上限的一半）
     final maxPreChange = (_maxSnapshotsPerConversation / 2).ceil();
@@ -423,10 +427,9 @@ class PersonaSnapshotService {
     }
 
     // 从剩余快照中按时间排序，保留到上限
-    final removable = allSnapshots
-        .where((s) => !mustKeep.contains(s.id))
-        .toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    final removable =
+        allSnapshots.where((s) => !mustKeep.contains(s.id)).toList()
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     final canKeepCount = _maxTotalSnapshots - mustKeep.length;
     final toDelete = removable.skip(canKeepCount);
@@ -461,8 +464,12 @@ class PersonaSnapshotService {
       'totalSnapshots': all.length,
       'bySource': bySource,
       'byConversation': byConv.length,
-      'oldestSnapshot': all.isNotEmpty ? all.last.createdAt.toIso8601String() : null,
-      'newestSnapshot': all.isNotEmpty ? all.first.createdAt.toIso8601String() : null,
+      'oldestSnapshot': all.isNotEmpty
+          ? all.last.createdAt.toIso8601String()
+          : null,
+      'newestSnapshot': all.isNotEmpty
+          ? all.first.createdAt.toIso8601String()
+          : null,
     };
   }
 

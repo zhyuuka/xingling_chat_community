@@ -36,7 +36,9 @@ class SpeechChannelInterceptor {
     if (_isActive) return;
 
     if (!isWindows) {
-      debugPrint('[SpeechChannelInterceptor] 非Windows平台，跳过激活 (当前: ${Platform.operatingSystem})');
+      debugPrint(
+        '[SpeechChannelInterceptor] 非Windows平台，跳过激活 (当前: ${Platform.operatingSystem})',
+      );
       return;
     }
 
@@ -90,9 +92,7 @@ class SpeechChannelInterceptor {
       final words = data['recognizedWords'] as String? ?? '';
       final isFinal = data['finalResult'] as bool? ?? false;
 
-      debugPrint(
-        '[SpeechChannelInterceptor] 识别结果: "$words" (final: $isFinal)',
-      );
+      debugPrint('[SpeechChannelInterceptor] 识别结果: "$words" (final: $isFinal)');
 
       if (words.isNotEmpty && _onRecognized != null) {
         _onRecognized!(words, isFinal);

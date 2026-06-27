@@ -105,15 +105,12 @@ class AppBootstrap {
   /// serviceId，二者都从 SettingsService 读取。这是原瀑布流最关键的顺序依赖之一，
   /// 现在通过方法内部顺序显式表达：先建 Settings，再用它建 Storage。
   Future<({SettingsService settings, StorageService storage})>
-      initStorageLayer() async {
+  initStorageLayer() async {
     final settingsService = SettingsService();
     final storageService = StorageService();
 
     final settingsOk = await settingsService.init();
-    _debug.info(
-      'Init',
-      'SettingsService 初始化: ${settingsOk ? "成功" : "失败"}',
-    );
+    _debug.info('Init', 'SettingsService 初始化: ${settingsOk ? "成功" : "失败"}');
 
     final customPath = settingsService.getCustomStoragePath();
     _debug.info('Init', '自定义存储路径设置: ${customPath ?? "无（使用默认）"}');
@@ -153,12 +150,15 @@ class AppBootstrap {
   /// 为什么需要 settings：OCR 配置依赖 settingsService.loadOcrKeys() +
   /// 一系列 Getter。这是原瀑布流另一个顺序敏感点（注释明确"getter 才能
   /// 同步读到值"），现在通过参数显式表达：本方法只接收已就绪的 settings。
-  Future<({
-    SearchService search,
-    MemUService memu,
-    MemLocalService memLocal,
-    OcrServiceManager ocr,
-  })> initServices(SettingsService settings) async {
+  Future<
+    ({
+      SearchService search,
+      MemUService memu,
+      MemLocalService memLocal,
+      OcrServiceManager ocr,
+    })
+  >
+  initServices(SettingsService settings) async {
     try {
       await AiServiceFactory.loadEnv();
       _debug.info('Init', '.env 加载成功');
@@ -180,10 +180,7 @@ class AppBootstrap {
 
     final memLocalService = MemLocalService();
     final memLocalOk = await memLocalService.init();
-    _debug.info(
-      'Init',
-      'MemLocal 服务初始化: ${memLocalOk ? "成功" : "失败"}',
-    );
+    _debug.info('Init', 'MemLocal 服务初始化: ${memLocalOk ? "成功" : "失败"}');
 
     HiveIntegrityChecker.instance.configure(
       interval: const Duration(minutes: 30),
@@ -298,10 +295,7 @@ class AppBootstrap {
     // 若用户已启用 TTS，预初始化引擎（异步，不阻塞启动）
     if (settings.isTtsEnabled()) {
       NcnnTtsService.instance.ensureInitialized(settings).then((ok) {
-        _debug.info(
-          'Init',
-          'NCNN TTS 预初始化: ${ok ? "成功" : "失败（模型可能未配置）"}',
-        );
+        _debug.info('Init', 'NCNN TTS 预初始化: ${ok ? "成功" : "失败（模型可能未配置）"}');
       });
     }
   }

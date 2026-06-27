@@ -63,7 +63,8 @@ class AgentDecision {
   /// 从 LLM 返回的 JSON 解析
   /// 为什么这样做：LLM 输出不稳定，必须容错解析
   factory AgentDecision.fromJson(Map<String, dynamic> json) {
-    final actionType = AgentActionType.fromWire(json['action'] as String?) ??
+    final actionType =
+        AgentActionType.fromWire(json['action'] as String?) ??
         AgentActionType.failed;
     return AgentDecision(
       thought: (json['thought'] as String?) ?? '',

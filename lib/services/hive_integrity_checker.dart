@@ -57,7 +57,9 @@ class HiveIntegrityChecker {
     final results = <String, HiveCheckResult>{};
     _lastCheckTime = DateTime.now();
 
-    final boxNames = _knownBoxNames.where((name) => Hive.isBoxOpen(name)).toList();
+    final boxNames = _knownBoxNames
+        .where((name) => Hive.isBoxOpen(name))
+        .toList();
     AppLogger.i('[HiveIntegrity] 开始完整性检查，共 ${boxNames.length} 个 Box (已打开)');
 
     for (final name in boxNames) {
@@ -69,7 +71,9 @@ class HiveIntegrityChecker {
 
         if (!result.isHealthy) {
           _failedChecks++;
-          AppLogger.w('[HiveIntegrity] Box "$name" 不健康: ${result.issues.join(", ")}');
+          AppLogger.w(
+            '[HiveIntegrity] Box "$name" 不健康: ${result.issues.join(", ")}',
+          );
         }
       } catch (e) {
         results[name] = HiveCheckResult(
@@ -218,7 +222,9 @@ class HiveIntegrityChecker {
       }
 
       if (keysToDelete.isNotEmpty) {
-        AppLogger.i('[HiveIntegrity] 修复 Box "$boxName": 删除 ${keysToDelete.length} 个损坏条目');
+        AppLogger.i(
+          '[HiveIntegrity] 修复 Box "$boxName": 删除 ${keysToDelete.length} 个损坏条目',
+        );
       }
 
       _boxHealth[boxName] = true;
@@ -230,7 +236,10 @@ class HiveIntegrityChecker {
   }
 
   /// 修复前对即将删除的记忆条目创建快照
-  Future<void> _snapshotBeforeRepair(Box box, List<dynamic> keysToDelete) async {
+  Future<void> _snapshotBeforeRepair(
+    Box box,
+    List<dynamic> keysToDelete,
+  ) async {
     try {
       final snapshotService = PersonaSnapshotService.instance;
       if (!snapshotService.isInitialized) return;
@@ -239,7 +248,8 @@ class HiveIntegrityChecker {
       for (final key in keysToDelete) {
         try {
           final value = box.get(key);
-          if (value is Map<String, dynamic> && value.containsKey('conversationId')) {
+          if (value is Map<String, dynamic> &&
+              value.containsKey('conversationId')) {
             final convId = value['conversationId'] as String? ?? '';
             if (convId.isNotEmpty) {
               byConv.putIfAbsent(convId, () => []).add(value);
@@ -271,9 +281,7 @@ class HiveIntegrityChecker {
       }
 
       if (byConv.isNotEmpty) {
-        AppLogger.i(
-          '[HiveIntegrity] 已为 ${byConv.length} 个会话创建修复前快照',
-        );
+        AppLogger.i('[HiveIntegrity] 已为 ${byConv.length} 个会话创建修复前快照');
       }
     } catch (e) {
       AppLogger.e('[HiveIntegrity] 创建修复前快照失败: $e');

@@ -4,7 +4,6 @@ import '../models/attachment.dart';
 import '../models/message.dart';
 import '../util/attachment_bytes.dart';
 
-
 /// 消息载荷转换器 - 提供通用的附件处理逻辑
 ///
 /// 各个 AiService 可以继承此类或使用其静态方法
@@ -79,7 +78,8 @@ abstract class MessagePayloadConverter {
           if (a.ocrText != null && a.ocrText!.trim().isNotEmpty) {
             parts.add({
               'type': 'text',
-              'text': '\n\n--- 图片「${a.name ?? ''}」OCR 识别结果 ---\n${a.ocrText!.trim()}',
+              'text':
+                  '\n\n--- 图片「${a.name ?? ''}」OCR 识别结果 ---\n${a.ocrText!.trim()}',
             });
           }
           break;
@@ -233,7 +233,8 @@ abstract class MessagePayloadConverter {
           });
           if (a.ocrText != null && a.ocrText!.trim().isNotEmpty) {
             parts.add({
-              'text': '\n\n--- 图片「${a.name ?? ''}」OCR 识别结果 ---\n${a.ocrText!.trim()}',
+              'text':
+                  '\n\n--- 图片「${a.name ?? ''}」OCR 识别结果 ---\n${a.ocrText!.trim()}',
             });
           }
           break;
@@ -302,7 +303,9 @@ abstract class MessagePayloadConverter {
         // 如果没有 user 消息开头，创建一个单独的 user 消息来包含 system 内容
         out.add({
           'role': 'user',
-          'parts': [{'text': combinedSystem}],
+          'parts': [
+            {'text': combinedSystem},
+          ],
         });
         for (final m in normalMessages) {
           out.add(await toGeminiContent(m));

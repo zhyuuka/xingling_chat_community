@@ -20,14 +20,14 @@ class ToolResult {
   });
 
   const ToolResult.ok(this.observationText, {Map<String, dynamic>? data})
-      : success = true,
-        error = null,
-        observation = data ?? const {};
+    : success = true,
+      error = null,
+      observation = data ?? const {};
 
   const ToolResult.fail(this.error)
-      : success = false,
-        observation = const {},
-        observationText = '';
+    : success = false,
+      observation = const {},
+      observationText = '';
 }
 
 /// Agent 工具抽象
@@ -71,19 +71,19 @@ class AgentToolRegistry {
   late final Map<AgentActionType, AgentTool> _tools = _buildTools();
 
   Map<AgentActionType, AgentTool> _buildTools() => {
-        AgentActionType.tap: TapTool(_bridge),
-        AgentActionType.doubleTap: DoubleTapTool(_bridge),
-        AgentActionType.longPress: LongPressTool(_bridge),
-        AgentActionType.swipe: SwipeTool(_bridge),
-        AgentActionType.inputText: InputTextTool(_bridge),
-        AgentActionType.clearInput: ClearInputTool(_bridge),
-        AgentActionType.pressBack: PressBackTool(_bridge),
-        AgentActionType.pressHome: PressHomeTool(_bridge),
-        AgentActionType.pressRecents: PressRecentsTool(_bridge),
-        AgentActionType.launchApp: LaunchAppTool(_bridge),
-        AgentActionType.getForegroundApp: GetForegroundAppTool(_bridge),
-        AgentActionType.readNotifications: ReadNotificationsTool(_bridge),
-      };
+    AgentActionType.tap: TapTool(_bridge),
+    AgentActionType.doubleTap: DoubleTapTool(_bridge),
+    AgentActionType.longPress: LongPressTool(_bridge),
+    AgentActionType.swipe: SwipeTool(_bridge),
+    AgentActionType.inputText: InputTextTool(_bridge),
+    AgentActionType.clearInput: ClearInputTool(_bridge),
+    AgentActionType.pressBack: PressBackTool(_bridge),
+    AgentActionType.pressHome: PressHomeTool(_bridge),
+    AgentActionType.pressRecents: PressRecentsTool(_bridge),
+    AgentActionType.launchApp: LaunchAppTool(_bridge),
+    AgentActionType.getForegroundApp: GetForegroundAppTool(_bridge),
+    AgentActionType.readNotifications: ReadNotificationsTool(_bridge),
+  };
 
   /// 执行决策对应的工具
   ///
@@ -142,13 +142,13 @@ class TapTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {
-          'x': {'type': 'integer', 'description': 'x 坐标'},
-          'y': {'type': 'integer', 'description': 'y 坐标'},
-        },
-        'required': ['x', 'y'],
-      };
+    'type': 'object',
+    'properties': {
+      'x': {'type': 'integer', 'description': 'x 坐标'},
+      'y': {'type': 'integer', 'description': 'y 坐标'},
+    },
+    'required': ['x', 'y'],
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -177,13 +177,13 @@ class DoubleTapTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {
-          'x': {'type': 'integer'},
-          'y': {'type': 'integer'},
-        },
-        'required': ['x', 'y'],
-      };
+    'type': 'object',
+    'properties': {
+      'x': {'type': 'integer'},
+      'y': {'type': 'integer'},
+    },
+    'required': ['x', 'y'],
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -211,14 +211,14 @@ class LongPressTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {
-          'x': {'type': 'integer'},
-          'y': {'type': 'integer'},
-          'durationMs': {'type': 'integer', 'description': '持续时间，默认 1000'},
-        },
-        'required': ['x', 'y'],
-      };
+    'type': 'object',
+    'properties': {
+      'x': {'type': 'integer'},
+      'y': {'type': 'integer'},
+      'durationMs': {'type': 'integer', 'description': '持续时间，默认 1000'},
+    },
+    'required': ['x', 'y'],
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -247,16 +247,16 @@ class SwipeTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {
-          'startX': {'type': 'integer'},
-          'startY': {'type': 'integer'},
-          'endX': {'type': 'integer'},
-          'endY': {'type': 'integer'},
-          'durationMs': {'type': 'integer', 'description': '默认 300'},
-        },
-        'required': ['startX', 'startY', 'endX', 'endY'],
-      };
+    'type': 'object',
+    'properties': {
+      'startX': {'type': 'integer'},
+      'startY': {'type': 'integer'},
+      'endX': {'type': 'integer'},
+      'endY': {'type': 'integer'},
+      'durationMs': {'type': 'integer', 'description': '默认 300'},
+    },
+    'required': ['startX', 'startY', 'endX', 'endY'],
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -287,12 +287,12 @@ class InputTextTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {
-          'text': {'type': 'string', 'description': '要输入的文本'},
-        },
-        'required': ['text'],
-      };
+    'type': 'object',
+    'properties': {
+      'text': {'type': 'string', 'description': '要输入的文本'},
+    },
+    'required': ['text'],
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -319,9 +319,9 @@ class ClearInputTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {},
-      };
+    'type': 'object',
+    'properties': {},
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -344,9 +344,9 @@ class PressBackTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {},
-      };
+    'type': 'object',
+    'properties': {},
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -369,9 +369,9 @@ class PressHomeTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {},
-      };
+    'type': 'object',
+    'properties': {},
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -394,9 +394,9 @@ class PressRecentsTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {},
-      };
+    'type': 'object',
+    'properties': {},
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -419,12 +419,12 @@ class LaunchAppTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {
-          'packageName': {'type': 'string', 'description': 'App 包名'},
-        },
-        'required': ['packageName'],
-      };
+    'type': 'object',
+    'properties': {
+      'packageName': {'type': 'string', 'description': 'App 包名'},
+    },
+    'required': ['packageName'],
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -451,9 +451,9 @@ class GetForegroundAppTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {},
-      };
+    'type': 'object',
+    'properties': {},
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -481,11 +481,11 @@ class ReadNotificationsTool extends AgentTool {
 
   @override
   Map<String, dynamic> get parametersSchema => {
-        'type': 'object',
-        'properties': {
-          'limit': {'type': 'integer', 'description': '最大条数，默认 50'},
-        },
-      };
+    'type': 'object',
+    'properties': {
+      'limit': {'type': 'integer', 'description': '最大条数，默认 50'},
+    },
+  };
 
   @override
   Future<ToolResult> execute(Map<String, dynamic> args) async {
@@ -493,11 +493,13 @@ class ReadNotificationsTool extends AgentTool {
     final res = await _bridge.readNotifications(limit: limit);
     if (res.success && res.data != null) {
       final list = res.data!;
-      final text = list.map((n) {
-        final title = n['title'] ?? '';
-        final text = n['text'] ?? '';
-        return '[$title] $text';
-      }).join('\n');
+      final text = list
+          .map((n) {
+            final title = n['title'] ?? '';
+            final text = n['text'] ?? '';
+            return '[$title] $text';
+          })
+          .join('\n');
       return ToolResult.ok(
         '共 ${list.length} 条通知:\n$text',
         data: {'count': list.length},

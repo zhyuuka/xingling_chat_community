@@ -133,8 +133,9 @@ class ConversationLoader {
       await memoryProvider.initSession(currentConvId);
     }
 
-    final preloadCount =
-        _settingsReady ? settingsService.getPreloadMessageCount() : 50;
+    final preloadCount = _settingsReady
+        ? settingsService.getPreloadMessageCount()
+        : 50;
 
     // 空安全：缓存 currentConversation，避免 ! 断言崩溃
     final currentConv = conversationProvider.currentConversation;
@@ -190,12 +191,11 @@ class ConversationLoader {
         _hasMoreMessages = false;
         return;
       }
-      final preloadCount =
-          _settingsReady ? settingsService.getPreloadMessageCount() : 50;
+      final preloadCount = _settingsReady
+          ? settingsService.getPreloadMessageCount()
+          : 50;
 
-      final allMessages = await storageService.getMessagesAsync(
-        currentConv.id,
-      );
+      final allMessages = await storageService.getMessagesAsync(currentConv.id);
       final messages = getMessages();
       final currentCount = messages.length;
       final totalCount = allMessages.length;
@@ -253,8 +253,9 @@ class ConversationLoader {
   /// 做什么：读取目标会话全部消息，按 preloadCount 分页预加载。
   /// 为什么这样做：switchConversation 需要重置分页状态并加载新会话消息。
   Future<void> loadMessagesOnSwitch(String conversationId) async {
-    final preloadCount =
-        _settingsReady ? settingsService.getPreloadMessageCount() : 50;
+    final preloadCount = _settingsReady
+        ? settingsService.getPreloadMessageCount()
+        : 50;
 
     final allMessages = await storageService.getMessagesAsync(conversationId);
     if (allMessages.length > preloadCount) {

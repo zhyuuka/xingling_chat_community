@@ -128,17 +128,17 @@ class AgentService {
     final precheck = guard.precheckGoal(goal);
     if (!precheck.allowed) {
       yield AgentStep.error(precheck.reason ?? '目标被安全守卫拒绝');
-      await logger.logTaskEnd(taskId,
-          state: AgentTaskState.error, error: precheck.reason);
+      await logger.logTaskEnd(
+        taskId,
+        state: AgentTaskState.error,
+        error: precheck.reason,
+      );
       return;
     }
 
     // 2. 构建对话历史
     final history = <Message>[];
-    history.add(Message(
-      role: 'system',
-      content: _buildSystemPrompt(goal),
-    ));
+    history.add(Message(role: 'system', content: _buildSystemPrompt(goal)));
 
     // 3. 循环状态
     int consecutiveFailures = 0;
@@ -166,10 +166,14 @@ class AgentService {
         if (consecutiveFailures >= config.maxConsecutiveFailures) {
           // 为什么包含 _lastThinkError：让用户看到具体失败原因（调用异常 vs 解析失败）
           final detail = _lastThinkError ?? '未知原因';
-          yield AgentStep.error('连续 $consecutiveFailures 次 LLM 调用失败\n\n原因：$detail');
-          await logger.logTaskEnd(taskId,
-              state: AgentTaskState.error,
-              error: 'LLM 连续失败：$detail');
+          yield AgentStep.error(
+            '连续 $consecutiveFailures 次 LLM 调用失败\n\n原因：$detail',
+          );
+          await logger.logTaskEnd(
+            taskId,
+            state: AgentTaskState.error,
+            error: 'LLM 连续失败：$detail',
+          );
           return;
         }
         continue;
@@ -187,31 +191,39 @@ class AgentService {
       // ── 终止判断 ──
       if (thinkResult.action == AgentActionType.done) {
         yield AgentStep.done(thinkResult.summary ?? '任务完成');
-        await logger.logTaskEnd(taskId,
-            state: AgentTaskState.done,
-            summary: thinkResult.summary);
+        await logger.logTaskEnd(
+          taskId,
+          state: AgentTaskState.done,
+          summary: thinkResult.summary,
+        );
         return;
       }
       if (thinkResult.action == AgentActionType.failed) {
         yield AgentStep.error(thinkResult.summary ?? '任务失败');
-        await logger.logTaskEnd(taskId,
-            state: AgentTaskState.error,
-            error: thinkResult.summary);
+        await logger.logTaskEnd(
+          taskId,
+          state: AgentTaskState.error,
+          error: thinkResult.summary,
+        );
         return;
       }
       if (thinkResult.action == AgentActionType.askUser) {
         // LLM 需要询问用户，通过 onConfirm 回调（复用确认机制）
-        final approved = await onConfirm(thinkResult,
-            thinkResult.summary ?? thinkResult.thought);
+        final approved = await onConfirm(
+          thinkResult,
+          thinkResult.summary ?? thinkResult.thought,
+        );
         if (!approved) {
           yield AgentStep.rejected();
           await logger.logTaskEnd(taskId, state: AgentTaskState.stopped);
           return;
         }
-        history.add(Message(
-          role: 'assistant',
-          content: '用户已确认: ${thinkResult.summary ?? thinkResult.thought}',
-        ));
+        history.add(
+          Message(
+            role: 'assistant',
+            content: '用户已确认: ${thinkResult.summary ?? thinkResult.thought}',
+          ),
+        );
         continue;
       }
 
@@ -219,16 +231,17 @@ class AgentService {
       final safety = guard.checkAction(thinkResult);
       if (!safety.allowed) {
         yield AgentStep.error(safety.reason ?? '操作被安全守卫拒绝');
-        history.add(Message(
-          role: 'user',
-          content: '系统提示：操作被拒绝 - ${safety.reason}',
-        ));
+        history.add(
+          Message(role: 'user', content: '系统提示：操作被拒绝 - ${safety.reason}'),
+        );
         consecutiveFailures++;
         if (consecutiveFailures >= config.maxConsecutiveFailures) {
           yield AgentStep.error('连续 $consecutiveFailures 次操作被拒绝');
-          await logger.logTaskEnd(taskId,
-              state: AgentTaskState.error,
-              error: '连续被拒绝');
+          await logger.logTaskEnd(
+            taskId,
+            state: AgentTaskState.error,
+            error: '连续被拒绝',
+          );
           return;
         }
         continue;
@@ -239,10 +252,7 @@ class AgentService {
         final approved = await onConfirm(thinkResult, safety.reason ?? '需要确认');
         if (!approved) {
           yield AgentStep.rejected();
-          history.add(Message(
-            role: 'user',
-            content: '用户拒绝了此操作',
-          ));
+          history.add(Message(role: 'user', content: '用户拒绝了此操作'));
           continue;
         }
       }
@@ -253,8 +263,11 @@ class AgentService {
         repeatCount++;
         if (repeatCount >= config.maxRepeats) {
           yield AgentStep.error('检测到循环操作（连续 $repeatCount 次相同动作）');
-          await logger.logTaskEnd(taskId,
-              state: AgentTaskState.error, error: '循环操作');
+          await logger.logTaskEnd(
+            taskId,
+            state: AgentTaskState.error,
+            error: '循环操作',
+          );
           return;
         }
       } else {
@@ -266,15 +279,23 @@ class AgentService {
       yield AgentStep.act(step, thinkResult);
       final result = await tools
           .execute(thinkResult)
-          .timeout(config.stepTimeout, onTimeout: () {
-        return const ToolResult.fail('单步超时');
-      });
+          .timeout(
+            config.stepTimeout,
+            onTimeout: () {
+              return const ToolResult.fail('单步超时');
+            },
+          );
 
       yield AgentStep.stepDone(step, result.success, error: result.error);
 
       // 记录日志
-      await logger.logStep(taskId, step, thinkResult, result.success,
-          error: result.error);
+      await logger.logStep(
+        taskId,
+        step,
+        thinkResult,
+        result.success,
+        error: result.error,
+      );
 
       // ── 失败计数 ──
       if (result.success) {
@@ -283,25 +304,30 @@ class AgentService {
         consecutiveFailures++;
         if (consecutiveFailures >= config.maxConsecutiveFailures) {
           yield AgentStep.error('连续 $consecutiveFailures 步失败');
-          await logger.logTaskEnd(taskId,
-              state: AgentTaskState.error, error: '连续失败');
+          await logger.logTaskEnd(
+            taskId,
+            state: AgentTaskState.error,
+            error: '连续失败',
+          );
           return;
         }
       }
 
       // ── 观察 ──
-      history.add(Message(
-        role: 'user',
-        content: '操作结果: ${result.observationText}',
-      ));
+      history.add(
+        Message(role: 'user', content: '操作结果: ${result.observationText}'),
+      );
 
       await Future.delayed(config.observeDelay);
     }
 
     // 达到最大步数
     yield AgentStep.maxStepsReached();
-    await logger.logTaskEnd(taskId,
-        state: AgentTaskState.error, error: '达到最大步数');
+    await logger.logTaskEnd(
+      taskId,
+      state: AgentTaskState.error,
+      error: '达到最大步数',
+    );
   }
 
   // ── 感知 ──
@@ -361,10 +387,7 @@ class AgentService {
 
     try {
       final description = await _describeWithVlm(vlm, screenshot.data!);
-      return Message(
-        role: 'user',
-        content: '当前屏幕（视觉描述）:\n$description',
-      );
+      return Message(role: 'user', content: '当前屏幕（视觉描述）:\n$description');
     } catch (e) {
       AppLogger.e('[AgentService] VLM 描述失败', e);
       return Message(
@@ -399,7 +422,9 @@ class AgentService {
         parts.add('center=($cx,$cy)');
       }
       if (parts.isNotEmpty) {
-        buffer.writeln('$pad- ${node.className ?? "node"}: ${parts.join(", ")}');
+        buffer.writeln(
+          '$pad- ${node.className ?? "node"}: ${parts.join(", ")}',
+        );
       }
       for (final child in node.children) {
         walk(child, indent + 1);
@@ -429,7 +454,8 @@ class AgentService {
     );
     final message = Message(
       role: 'user',
-      content: '这是手机屏幕截图。请描述屏幕上所有可点击元素、文本内容和布局，'
+      content:
+          '这是手机屏幕截图。请描述屏幕上所有可点击元素、文本内容和布局，'
           '重点说明按钮、输入框、列表项等可交互元素的位置和文字。'
           '用简洁的列表格式输出。',
       attachments: [attachment],
@@ -449,7 +475,9 @@ class AgentService {
       if (decision == null) {
         // 解析失败：LLM 返回了内容但不是 JSON 格式
         // 为什么记录预览：用户能看到 LLM 实际返回了什么，便于定位
-        final preview = reply.length > 300 ? '${reply.substring(0, 300)}...' : reply;
+        final preview = reply.length > 300
+            ? '${reply.substring(0, 300)}...'
+            : reply;
         _lastThinkError = 'LLM 返回内容无法解析为 JSON。返回内容预览：\n$preview';
         AppLogger.w('[AgentService] $_lastThinkError');
       }
@@ -479,8 +507,8 @@ class AgentService {
     final jsonBlock = RegExp(r'```(?:json)?\s*([\s\S]*?)```').firstMatch(reply);
     if (jsonBlock != null) {
       try {
-        final json = jsonDecode(jsonBlock.group(1)!.trim())
-            as Map<String, dynamic>;
+        final json =
+            jsonDecode(jsonBlock.group(1)!.trim()) as Map<String, dynamic>;
         return AgentDecision.fromJson(json);
       } catch (_) {}
     }
@@ -489,13 +517,14 @@ class AgentService {
     final braceMatch = RegExp(r'\{[\s\S]*\}').firstMatch(reply);
     if (braceMatch != null) {
       try {
-        final json =
-            jsonDecode(braceMatch.group(0)!) as Map<String, dynamic>;
+        final json = jsonDecode(braceMatch.group(0)!) as Map<String, dynamic>;
         return AgentDecision.fromJson(json);
       } catch (_) {}
     }
 
-    AppLogger.w('[AgentService] 无法解析 LLM 输出为 JSON: ${reply.substring(0, reply.length > 200 ? 200 : reply.length)}');
+    AppLogger.w(
+      '[AgentService] 无法解析 LLM 输出为 JSON: ${reply.substring(0, reply.length > 200 ? 200 : reply.length)}',
+    );
     return null;
   }
 

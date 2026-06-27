@@ -483,16 +483,13 @@ class StorageService {
       final content = file.readAsStringSync();
       final data = jsonDecode(content) as Map<String, dynamic>;
       final list = data['conversations'] as List<dynamic>? ?? [];
-      final result = list
-          .map((e) {
-            final json = Map<String, dynamic>.from(e as Map<String, dynamic>);
-            // 剥离大字段，列表展示不需要
-            json['avatarBase64'] = '';
-            json['wallpaperBase64'] = '';
-            return Conversation.fromJson(json);
-          })
-          .toList()
-        ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+      final result = list.map((e) {
+        final json = Map<String, dynamic>.from(e as Map<String, dynamic>);
+        // 剥离大字段，列表展示不需要
+        json['avatarBase64'] = '';
+        json['wallpaperBase64'] = '';
+        return Conversation.fromJson(json);
+      }).toList()..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
       return result;
     } catch (e) {
       AppLogger.e('[Storage] getConversationsMetadata 读取失败: $e');
@@ -505,7 +502,7 @@ class StorageService {
   /// 切换会话时需单独加载当前会话的 base64 供 UI 渲染。
   /// 优先从 _convCache 查找（缓存可能含完整数据），未命中则从磁盘读取。
   Future<({String avatarBase64, String wallpaperBase64})>
-      getConversationAppearanceAsync(String id) async {
+  getConversationAppearanceAsync(String id) async {
     if (!_initialized) {
       return (avatarBase64: '', wallpaperBase64: '');
     }

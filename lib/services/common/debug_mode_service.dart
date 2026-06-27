@@ -100,7 +100,9 @@ class DebugModeService {
     if (logMemoryInjection != null) _logMemoryInjection = logMemoryInjection;
     if (logSearchContext != null) _logSearchContext = logSearchContext;
 
-    AppLogger.i('[DebugMode] 配置更新: enabled=$_enabled, requests=$_logRequests, memory=$_logMemoryInjection, search=$_logSearchContext');
+    AppLogger.i(
+      '[DebugMode] 配置更新: enabled=$_enabled, requests=$_logRequests, memory=$_logMemoryInjection, search=$_logSearchContext',
+    );
   }
 
   // ── 启动/崩溃日志（无条件记录，合并自 DebugService）──
@@ -150,7 +152,9 @@ class DebugModeService {
       'endpoint': endpoint,
       'requestSize': jsonEncode(requestBody).length,
       'statusCode': statusCode,
-      'responseSize': responseBody != null ? jsonEncode(responseBody).length : null,
+      'responseSize': responseBody != null
+          ? jsonEncode(responseBody).length
+          : null,
       'durationMs': duration?.inMilliseconds,
       'error': error,
       'timestamp': DateTime.now().toIso8601String(),
@@ -161,7 +165,11 @@ class DebugModeService {
       _requestLog.removeRange(0, _requestLog.length - _maxRequestLog);
     }
 
-    _addLog('request', '$service $endpoint → ${statusCode ?? "pending"}${duration != null ? " (${duration.inMilliseconds}ms)" : ""}', data: entry);
+    _addLog(
+      'request',
+      '$service $endpoint → ${statusCode ?? "pending"}${duration != null ? " (${duration.inMilliseconds}ms)" : ""}',
+      data: entry,
+    );
   }
 
   void logMemoryInjection({
@@ -173,12 +181,16 @@ class DebugModeService {
     if (_disposed) return;
     if (!_logMemoryInjection) return;
 
-    _addLog('memory', '注入 $memoryCount 条记忆到会话 $conversationId', data: {
-      'conversationId': conversationId,
-      'memoryCount': memoryCount,
-      'summaries': memorySummaries.take(5).toList(),
-      'source': source ?? 'unknown',
-    });
+    _addLog(
+      'memory',
+      '注入 $memoryCount 条记忆到会话 $conversationId',
+      data: {
+        'conversationId': conversationId,
+        'memoryCount': memoryCount,
+        'summaries': memorySummaries.take(5).toList(),
+        'source': source ?? 'unknown',
+      },
+    );
   }
 
   void logSearchContext({
@@ -190,12 +202,19 @@ class DebugModeService {
     if (_disposed) return;
     if (!_logSearchContext) return;
 
-    _addLog('search', '搜索 "$query" ($engine) → $resultCount 条结果', data: {
-      'query': query,
-      'engine': engine,
-      'resultCount': resultCount,
-      'preview': contextPreview?.substring(0, (contextPreview.length).clamp(0, 200)),
-    });
+    _addLog(
+      'search',
+      '搜索 "$query" ($engine) → $resultCount 条结果',
+      data: {
+        'query': query,
+        'engine': engine,
+        'resultCount': resultCount,
+        'preview': contextPreview?.substring(
+          0,
+          (contextPreview.length).clamp(0, 200),
+        ),
+      },
+    );
   }
 
   void logStreamChunk({
@@ -207,9 +226,17 @@ class DebugModeService {
     if (_disposed) return;
     if (!_enabled) return;
 
-    _addLog('stream', '$service chunk#$chunkIndex: "${content.substring(0, content.length.clamp(0, 50))}"', data: {
-      if (reasoningContent != null) 'reasoning': reasoningContent.substring(0, reasoningContent.length.clamp(0, 100)),
-    });
+    _addLog(
+      'stream',
+      '$service chunk#$chunkIndex: "${content.substring(0, content.length.clamp(0, 50))}"',
+      data: {
+        if (reasoningContent != null)
+          'reasoning': reasoningContent.substring(
+            0,
+            reasoningContent.length.clamp(0, 100),
+          ),
+      },
+    );
   }
 
   /// 记录调试日志（受 enabled 控制）
@@ -222,14 +249,21 @@ class DebugModeService {
     _addLog(category, message, data: data);
   }
 
-  void _addLog(String category, String message, {Map<String, dynamic>? data, String level = 'INFO'}) {
-    _logs.add(DebugLogEntry(
-      category: category,
-      message: message,
-      timestamp: DateTime.now(),
-      data: data,
-      level: level,
-    ));
+  void _addLog(
+    String category,
+    String message, {
+    Map<String, dynamic>? data,
+    String level = 'INFO',
+  }) {
+    _logs.add(
+      DebugLogEntry(
+        category: category,
+        message: message,
+        timestamp: DateTime.now(),
+        data: data,
+        level: level,
+      ),
+    );
 
     if (_logs.length > _maxLogs) {
       _logs.removeRange(0, _logs.length - _maxLogs);

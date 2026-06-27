@@ -34,8 +34,8 @@ abstract class AgentEvent {
   /// 为什么这样做：EventChannel 传 Map，需在 Dart 侧转为强类型
   factory AgentEvent.fromMap(Map<String, dynamic> map) {
     final type = AgentEventType.fromWire(map['event'] as String?);
-    final ts = DateTime.tryParse(map['timestamp'] as String? ?? '') ??
-        DateTime.now();
+    final ts =
+        DateTime.tryParse(map['timestamp'] as String? ?? '') ?? DateTime.now();
 
     switch (type) {
       case AgentEventType.serviceStateChanged:
@@ -115,12 +115,12 @@ class ForegroundAppChangedEvent extends AgentEvent {
 /// 为什么单独成类：与普通停止不同，紧急停止来自原生通知栏，需立即停止 AI 操控循环
 class EmergencyStopEvent extends AgentEvent {
   const EmergencyStopEvent({required super.timestamp})
-      : super(type: AgentEventType.emergencyStop);
+    : super(type: AgentEventType.emergencyStop);
 }
 
 /// 未知事件（兜底，避免原生新增事件类型时 Dart 侧崩溃）
 class UnknownEvent extends AgentEvent {
   final Map<String, dynamic> map;
   const UnknownEvent({required this.map, required super.timestamp})
-      : super(type: AgentEventType.unknown);
+    : super(type: AgentEventType.unknown);
 }

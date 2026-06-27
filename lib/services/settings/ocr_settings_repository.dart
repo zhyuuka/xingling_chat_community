@@ -28,7 +28,8 @@ class OcrSettingsRepository {
   /// 安全写入回调（转发到 SettingsService._safeWrite，含重试机制）
   final Future<bool> Function(
     Future<dynamic> Function(Box<dynamic> box) operation,
-  ) _safeWrite;
+  )
+  _safeWrite;
 
   /// 通知监听器回调（转发到 SettingsService.notifyListeners）
   final VoidCallback _notifyListeners;
@@ -42,13 +43,14 @@ class OcrSettingsRepository {
     required Map<String, String?> apiKeyCache,
     required Future<bool> Function(
       Future<dynamic> Function(Box<dynamic> box) operation,
-    ) safeWrite,
+    )
+    safeWrite,
     required VoidCallback notifyListeners,
-  })  : _boxGetter = boxGetter,
-        _secureStorage = secureStorage,
-        _apiKeyCache = apiKeyCache,
-        _safeWrite = safeWrite,
-        _notifyListeners = notifyListeners;
+  }) : _boxGetter = boxGetter,
+       _secureStorage = secureStorage,
+       _apiKeyCache = apiKeyCache,
+       _safeWrite = safeWrite,
+       _notifyListeners = notifyListeners;
 
   // ── OCR 密钥的 Hive 旧 key（迁移用，迁移后这些 key 会被删除）──
   // ignore: avoid_hardcoded_credentials 以下为存储 key 名称，非真实凭证
@@ -85,15 +87,17 @@ class OcrSettingsRepository {
   /// 旧版本密钥存在 Hive（明文），这里读到后写入 secure storage 并删除 Hive 旧值。
   Future<void> loadOcrKeys() async {
     final box = _boxGetter();
-    final migrated = box?.get(_ocrKeysMigratedKey, defaultValue: false) ?? false;
+    final migrated =
+        box?.get(_ocrKeysMigratedKey, defaultValue: false) ?? false;
 
     if (!migrated) {
       await _migrateOcrKeysFromHive();
       await _safeWrite((b) => b.put(_ocrKeysMigratedKey, true));
     }
 
-    _apiKeyCache[_ocrBaiduApiKeyServiceId] =
-        await _getApiKeyFromSecureStorage(_ocrBaiduApiKeyServiceId);
+    _apiKeyCache[_ocrBaiduApiKeyServiceId] = await _getApiKeyFromSecureStorage(
+      _ocrBaiduApiKeyServiceId,
+    );
     _apiKeyCache[_ocrBaiduSecretKeyServiceId] =
         await _getApiKeyFromSecureStorage(_ocrBaiduSecretKeyServiceId);
     _apiKeyCache[_ocrTencentSecretIdServiceId] =
@@ -116,8 +120,7 @@ class OcrSettingsRepository {
     final tencentId =
         (box?.get(_ocrTencentSecretIdKey, defaultValue: '') as String?) ?? '';
     final tencentSecret =
-        (box?.get(_ocrTencentSecretKeyKey, defaultValue: '') as String?) ??
-            '';
+        (box?.get(_ocrTencentSecretKeyKey, defaultValue: '') as String?) ?? '';
     final aliyunCode =
         (box?.get(_ocrAliyunAppCodeKey, defaultValue: '') as String?) ?? '';
 
@@ -153,10 +156,7 @@ class OcrSettingsRepository {
   /// 写入单个 OCR 密钥到 secure storage。
   /// 做什么：空值时删除（用户清空配置），非空时写入。
   /// 为什么这样做：保证清空配置时 secure storage 中不留残余数据。
-  Future<bool> _setOcrKeyToSecureStorage(
-    String serviceId,
-    String value,
-  ) async {
+  Future<bool> _setOcrKeyToSecureStorage(String serviceId, String value) async {
     if (!_secureStorageInitialized) {
       await _secureStorage.init();
       _secureStorageInitialized = true;
@@ -214,7 +214,10 @@ class OcrSettingsRepository {
   }
 
   Future<bool> setOcrBaiduSecretKey(String key) async {
-    final ok = await _setOcrKeyToSecureStorage(_ocrBaiduSecretKeyServiceId, key);
+    final ok = await _setOcrKeyToSecureStorage(
+      _ocrBaiduSecretKeyServiceId,
+      key,
+    );
     if (ok) {
       _apiKeyCache[_ocrBaiduSecretKeyServiceId] = key;
       _notifyListeners();
@@ -227,8 +230,10 @@ class OcrSettingsRepository {
   }
 
   Future<bool> setOcrTencentSecretId(String id) async {
-    final ok =
-        await _setOcrKeyToSecureStorage(_ocrTencentSecretIdServiceId, id);
+    final ok = await _setOcrKeyToSecureStorage(
+      _ocrTencentSecretIdServiceId,
+      id,
+    );
     if (ok) {
       _apiKeyCache[_ocrTencentSecretIdServiceId] = id;
       _notifyListeners();
@@ -241,8 +246,10 @@ class OcrSettingsRepository {
   }
 
   Future<bool> setOcrTencentSecretKey(String key) async {
-    final ok =
-        await _setOcrKeyToSecureStorage(_ocrTencentSecretKeyServiceId, key);
+    final ok = await _setOcrKeyToSecureStorage(
+      _ocrTencentSecretKeyServiceId,
+      key,
+    );
     if (ok) {
       _apiKeyCache[_ocrTencentSecretKeyServiceId] = key;
       _notifyListeners();
@@ -255,8 +262,10 @@ class OcrSettingsRepository {
   }
 
   Future<bool> setOcrAliyunAppCode(String code) async {
-    final ok =
-        await _setOcrKeyToSecureStorage(_ocrAliyunAppCodeServiceId, code);
+    final ok = await _setOcrKeyToSecureStorage(
+      _ocrAliyunAppCodeServiceId,
+      code,
+    );
     if (ok) {
       _apiKeyCache[_ocrAliyunAppCodeServiceId] = code;
       _notifyListeners();

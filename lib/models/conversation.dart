@@ -15,8 +15,8 @@ class Conversation {
     DateTime? updatedAt,
     this.avatarBase64 = '',
     this.wallpaperBase64 = '',
-  })  : createdAt = createdAt ?? DateTime.now(),
-        updatedAt = updatedAt ?? DateTime.now();
+  }) : createdAt = createdAt ?? DateTime.now(),
+       updatedAt = updatedAt ?? DateTime.now();
 
   Map<String, dynamic> toJson() {
     return {
@@ -36,9 +36,11 @@ class Conversation {
       id: json['id'] as String? ?? '',
       name: json['name'] as String? ?? '',
       systemPrompt: json['systemPrompt'] as String? ?? '',
-      createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ??
+      createdAt:
+          DateTime.tryParse(json['createdAt'] as String? ?? '') ??
           DateTime.now(),
-      updatedAt: DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
+      updatedAt:
+          DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
           DateTime.now(),
       avatarBase64: json['avatarBase64'] as String? ?? '',
       wallpaperBase64: json['wallpaperBase64'] as String? ?? '',
