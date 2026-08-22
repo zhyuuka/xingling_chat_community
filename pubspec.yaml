@@ -63,7 +63,7 @@ dev_dependencies:
 
   # Lint 规则：与原项目保持一致
   flutter_lints: ^6.0.0
-  saropa_lints: ^13.12.1
+  saropa_lints: ^14.0.2
 
 # 本后端库不包含 Flutter application 部分（无 main.dart / assets / 平台配置）。
 # 使用方应将本库作为依赖引入完整 Flutter application 项目，自行实现 UI 层。
